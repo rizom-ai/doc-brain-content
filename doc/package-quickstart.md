@@ -18,6 +18,7 @@ With Bun 1.4+ and the [Brain CLI](/docs/cli-reference) installed, run:
 brain package create service @example/memos
 cd memos
 bun install
+bun run check
 bun test
 bun run build
 ```
@@ -92,6 +93,7 @@ Expect `{ "message": "Welcome, Ada" }`. The local CLI checks for a provider key 
 memos/
 ├── package.json
 ├── tsconfig.json
+├── tsconfig.test.json
 ├── src/
 │   └── index.ts
 └── test/
@@ -113,6 +115,7 @@ memos/
     }
   },
   "scripts": {
+    "check": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.test.json",
     "build": "tsc -p tsconfig.json",
     "prepack": "bun run build",
     "test": "bun test"
@@ -142,13 +145,26 @@ The peer range is the brains the package runs on; the development dependency is 
     "moduleResolution": "bundler",
     "target": "ES2022",
     "lib": ["ES2022", "DOM"],
+    "types": [],
     "declaration": true,
     "rootDir": "src",
     "outDir": "dist"
   },
-  "include": ["src/**/*.ts"]
+  "include": ["src"]
 }
 ```
+
+`tsconfig.test.json`:
+
+```json
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "rootDir": ".", "noEmit": true, "types": ["bun"] },
+  "include": ["src", "test"]
+}
+```
+
+`bun run check` checks the package without Bun globals, then checks the tests with Bun types. `bun test` executes tests but does not typecheck them. `bun run build` only emits the source package.
 
 ## 2. The definition, in two stages
 
@@ -308,7 +324,7 @@ test("keeps a memo, and archives it as durable work", async () => {
 });
 ```
 
-Run it with `bun test` from the package's directory. The brain calls a tool by the name it gives it, `memos_keep`, as the brain's operator; its worker runs the queued job, and `jobs.wait` answers the job's status, typed by its definition. A test brain reaches no AI provider, and `stop()` deletes what it stored.
+Run `bun run check` and then `bun test` from the package's directory. The brain calls a tool by the name it gives it, `memos_keep`, as the brain's operator; its worker runs the queued job, and `jobs.wait` answers the job's status, typed by its definition. A test brain reaches no AI provider, and `stop()` deletes what it stored.
 
 ## 4. A brain that runs it
 

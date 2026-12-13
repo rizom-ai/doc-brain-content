@@ -10,6 +10,22 @@ description: "Write, test and compose one package with the two-stage definition"
 
 This walks through one package from an empty directory to a brain that runs it: a service that keeps memos, owns their entity type, archives them as durable work, and tests itself on the runtime. Every step uses only the public `@rizom/brain` entries.
 
+## Try a working service first
+
+With Bun 1.4+ and the [Brain CLI](/docs/cli-reference) installed, run:
+
+```bash
+brain package create service @example/memos
+cd memos
+bun install
+bun test
+bun run build
+```
+
+This creates a greeting tool and a test that calls `memos_greet`. You need neither a running brain nor a provider key. Try changing the greeting in `src/index.ts` and running the test again. For the walkthrough below, keep the generated manifest and TypeScript settings, replace `src/index.ts`, and replace `test/index.test.ts` with `test/memos.test.ts`.
+
+For a different starting point, choose `entity`, `interface`, or `site` instead of `service`. See [which package family to use](/docs/external-plugin-authoring#choose-the-narrowest-package-family).
+
 ## 1. The package
 
 ```text
@@ -51,7 +67,7 @@ memos/
 }
 ```
 
-The peer range is the brains the package runs on; the development dependency is the one it is built and tested against. Before `0.2.0` is published, use the exact alpha you develop against for both, such as `>=0.2.0-alpha.700 <0.3.0` and `0.2.0-alpha.700`.
+The peer range is the brains the package runs on; the development dependency is the one it is built and tested against. Before `0.2.0` is published, use the same exact alpha for both. The starter pins these to the CLI version for you.
 
 `tsconfig.json`:
 

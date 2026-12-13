@@ -29,7 +29,7 @@ Each integration is off until it is selected and given its credentials. Some are
 
 ## LinkedIn posting
 
-The `social-media` capability (in the `publishing` bundle) keeps social posts as `social-post` entries: short posts drafted for LinkedIn, written by the AI in the brain's voice, as the Anchor. With a LinkedIn access token, the content pipeline publishes queued posts to LinkedIn: text, an image from `coverImageId`, or a native PDF document post from `documents`. A published post records `platformPostId` and `publishedAt`.
+The `social-media` capability (in the `publishing` bundle) keeps social posts as `social-post` entries: short posts drafted for LinkedIn, written by the AI in the brain's voice, as the Anchor. With a LinkedIn access token, the content pipeline publishes queued posts to LinkedIn: text, an image from `coverImageId`, a native PDF document post from `documents`, or a video from `videoId`. A post goes out with one kind of media: a video before documents, and documents before an image. A video is an MP4 of up to 50 MB and 3 seconds to 10 minutes, kept as a `video` entry when it is attached in chat and saved; publishing uploads it to LinkedIn in parts and waits up to five minutes for LinkedIn to process it, and any failure fails the publish. A published post records `platformPostId` and `publishedAt`.
 
 ```yaml
 plugins:
@@ -144,7 +144,7 @@ The `linkedin-import` add-on fills the Anchor profile from the Anchor's LinkedIn
 2. For each of name, headline, industry, location, website and the profile story, the page shows the profile's value, LinkedIn's value and what an import would do: **Fill** (the profile has no value, or still holds a placeholder), **Keep yours** (you wrote something different) or **Same**.
 3. **Import from LinkedIn** asks for confirmation with the fields it would fill, and writes only if neither side changed since the preview.
 
-**Disconnect LinkedIn** forgets the token. Only members in the European Economic Area can consent to the LinkedIn API this uses (Member Data Portability). Account settings need `ACCOUNT_SETTINGS_ENCRYPTION_KEY`.
+**Disconnect LinkedIn** forgets the token. Only members in the European Economic Area can consent to the LinkedIn API this uses (Member Data Portability). Account settings need `BRAIN_ENCRYPTION_KEY`.
 
 Configure either your own LinkedIn app or the managed broker, not both:
 
@@ -221,9 +221,9 @@ add:
   - quiz
 ```
 
-- A quiz is a form with `choice` or `choices` questions and optional `scoring`: dimensions with outcomes, where each option counts toward an outcome. Each dimension's highest-scoring outcome is its result, shown on the thanks page.
+- A quiz is a form with `choice` or `choices` questions and optional `scoring`: dimensions with outcomes, where each option counts toward an outcome. Each dimension's highest-scoring outcome is its result, shown on the thanks page. A quiz can also take readings from its results: how alike two parts scored, a line looked up for a pair of results (such as a brand type with an audience type), or a profile on a set of axes. Results and readings are worked out by the brain, never by the AI.
 - Each quiz taken is a restricted `quiz-result` entry, filed under its quiz, with the questions and answers as the taker saw them and the results as shown. Later edits to the quiz do not change it.
-- A quiz with a `report` block has a report written from each result, by the block's `instructions`: your own method for the report, in your own words. Each report is a restricted `quiz-report` entry beside its result, and is emailed to a taker who left an address, without your reading it first; their reply reaches the address on your profile. A result taken before the quiz had a report offers **Send report** in the Inbox. Such a quiz sends each result's answers, never the taker's name or email, to the brain's AI provider.
+- A quiz with a `report` block has a report written from each result, by the block's `instructions`: your own method for the report, in your own words. Each report is kept on its result, and is emailed to a taker who left an address, without your reading it first; their reply reaches the address on your profile. A result taken before the quiz had a report offers **Send report** in the Inbox. Such a quiz sends each result's answers, never the taker's name or email, to the brain's AI provider.
 - A quiz may ask for `name` and `email`. A result whose taker left an email is a to-do in the Studio Inbox under **Quiz results**; every result is listed in Studio, by quiz.
 
 ## Forms
@@ -257,8 +257,8 @@ Tell us what you have in mind.
 
 - A form without a `path` is served at `/forms/<id>`; its thanks page is `<path>/thanks`.
 - Field kinds are `text`, `email`, `longText`, `choice` (radio buttons) and `choices` (checkboxes, with an optional `max`).
-- `notify` controls whether a submission emails the owner; `limits` sets this form's own admission limits over the add-on's.
-- `translations` serves the form in other languages at `/<lang>/<path>`. Copy may name the site's owner as `{owner}`.
+- `notify` controls whether a submission emails the owner. Admission limits belong to the add-on that serves the form (its `intake` settings in `brain.yaml`), not to the form.
+- A form's language version, `form/<id>.<lang>.yaml` next to it, serves the form in that language at `/<lang>/<path>`. Copy may name the site's owner as `{owner}`.
 - A form added or changed in Studio is served without a restart, and its pages are built with the site.
 
 A definition the engine would not run is refused when it is saved. See the [Entity Types Reference](/docs/entity-types-reference#site-forms) for the field list.

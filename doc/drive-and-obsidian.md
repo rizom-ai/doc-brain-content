@@ -62,9 +62,12 @@ davfs2 and other WebDAV clients work too.
 /dav/book/<book>/<section>.md  a contained type, inside its container's folder
 /dav/image/<id>.<ext>          image files
 /dav/document/<id>.<ext>       documents: PDF and EPUB files
+/dav/@<brain>/<type>/<id>.md   another brain's entry this brain keeps a copy of, read-only
 ```
 
 A folder exists while something you may see is inside it.
+
+A copy of an entry another brain shares with yours sits at its address, under `@` and that brain's domain, as its owner wrote it. Nothing there can be saved, deleted or added to; a copy whose owner stopped sharing it goes. Connected brains' own records are not on the drive.
 
 ## How edits become entries
 
@@ -93,7 +96,7 @@ Editor swap files, backups and the hidden folders desktops write (such as macOS'
 
 The Rizom Brain plugin for Obsidian keeps a vault on your own device in step with the brain. Obsidian stays as fast as with any local vault and works offline; the plugin syncs in the background through the drive. It needs a brain at version 0.2.0-alpha.769 or later with its drive on.
 
-To install it until it is listed in Obsidian's community directory, download the `rizom-brain` artifact of the latest "Obsidian plugin" workflow run in the brains repository, copy `main.js`, `manifest.json` and `styles.css` into `<vault>/.obsidian/plugins/rizom-brain/`, and turn it on under Settings → Community plugins.
+Install it from Obsidian's community directory: Settings → Community plugins → Browse, search for Rizom Brain, then Install and Enable. [Writing in Obsidian](/guides/obsidian) walks through a first week with it.
 
 To connect it:
 
@@ -101,7 +104,7 @@ To connect it:
 2. Choose **Connect**. The brain opens in the browser on **Account → Drive**; confirm there.
 3. The brain creates an app password that may save changes and hands it back to Obsidian. You can also create one yourself in the Drive tab and enter its username and password.
 
-The first sync shows what it will download, upload and replace, and starts only when you say yes.
+The first sync shows what it will download, upload and replace, and starts only when you say yes. In a vault that already holds notes of its own, it warns that they go to the brain and suggests a new, empty vault: the plugin syncs whichever vault it is turned on in, and one vault per brain keeps them apart.
 
 ### What it syncs
 
@@ -111,6 +114,7 @@ The first sync shows what it will download, upload and replace, and starts only 
 | `<type>/…/name.md` in a folder the brain lists | the entry of that type at that path |
 | an image in `image/`                           | the image                           |
 | a PDF or an EPUB in `document/`                | the document                        |
+| `@<brain>/<type>/<id>.md`                      | another brain's entry, read-only    |
 | anything else                                  | nothing; it stays in the vault only |
 
 Files that stay in the vault only are listed, with the reason, from the status bar. Notes in folders of your own, canvases, and PDFs or EPUBs outside `document/` are not synced.
@@ -120,6 +124,7 @@ Files that stay in the vault only are listed, with the reason, from the status b
 - When a note changed in both places, the brain's version goes into the vault; yours is copied to `Conflicts/` in the vault and kept in the brain's Inbox.
 - A file deleted in Obsidian is deleted in the brain. Files that went missing some other way, and more than five deletions at once, are deleted only after you confirm.
 - An image a note embeds from `image/` becomes the brain's image reference (`entity://image/<id>`), and back.
+- Another brain's entries, under `@<brain>/`, open as they read and are never sent to the brain: an edit or a delete there is undone at the next sync, and a file you add there stays in the vault only.
 
 ### Templates, fileClasses and bases
 
@@ -157,9 +162,17 @@ It makes the first sync, then keeps following until you stop it with Ctrl+C. Cha
 
 ### In Neovim
 
-The Rizom Brain plugin for Neovim, in `packages/neovim-plugin` of the brains repository, runs `brain vault <folder> --json` for each folder you set, one per brain, while you write: it starts a folder when you open a file in it, asks the first sync in Neovim, sends a file up when you save it, leaves files with unsaved changes alone, reads a buffer again when the brain changed its file, takes a buffer along when the brain moved its file, and tells of conflicts. `:Brain conflicts` shows a conflict as a diff of your version and the brain's, and `:Brain keep mine` or `:Brain keep brain` settles it. `:Brain connect` connects it to the brain in the browser. `:Brain status`, `:Brain sync` and `:Brain stop`, each for the folder of the file you are in; `require("rizom-brain").status()` for the statusline. Its README has the setup.
+The Rizom Brain plugin for Neovim, in `packages/neovim-plugin` of the brains repository, runs `brain vault <folder> --json` for each folder you set, one per brain, while you write: it starts a folder when you open a file in it, asks the first sync in Neovim, sends a file up when you save it, leaves files with unsaved changes alone, reads a buffer again when the brain changed its file, takes a buffer along when the brain moved its file, and tells of conflicts. `:Brain conflicts` shows a conflict as a diff of your version and the brain's, and `:Brain keep mine` or `:Brain keep brain` settles it. `:Brain connect` connects it to the brain in the browser. `:Brain status`, `:Brain sync` and `:Brain stop`, each for the folder of the file you are in; `require("rizom-brain").status()` for the statusline. With telescope.nvim, `:Telescope rizom_brain brains`, `notes`, `grep` and `related` pick a brain, a note across the folders, or what the brain relates to the open note. `:Brain ask` asks the brain about the open note in a chat pane, with `:Brain approve` and `:Brain decline` for the changes it waits to make. `:Brain capture`, with a text or on a selection, sends a thought as a note at the top of the folder. `:Brain publish` publishes the post, deck or project you are in, after one yes. Links between entries complete after `[[`, open with `gf`, and `:Brain backlinks` lists what links to the note you are in. `:Brain create [type]` makes a new entry from the brain's template for its type. Its README has the setup, and [Writing in Neovim](/guides/neovim) walks through a first week with it.
 
-With `--json`, `brain vault` speaks JSON lines with any editor that runs it: what it plans, reports and asks goes out on standard output, and answers, saves, the files held unsaved, `sync`, `conflicts`, `settle` and `stop` come in on standard input. The conflicts waiting are told once it follows the brain and after every sync; `settle` hands back the `seen` it was told, so a file changed since is not replaced. Closing the input stops it.
+With `--json`, `brain vault` speaks JSON lines with any editor that runs it: what it plans, reports and asks goes out on standard output, and answers, saves, the files held unsaved, `sync`, `conflicts`, `settle`, `related`, `question`, `approval`, `publish`, `shapes`, `template`, `search`, `brains`, `resolve` and `stop` come in on standard input. The conflicts waiting are told once it follows the brain and after every sync; `settle` hands back the `seen` it was told, so a file changed since is not replaced. `related`, with an `id` and a `path`, is answered by a `related` line with the same `id`: the entries the brain holds nearest to that file, or the reason it cannot tell; it does not wait for a sync. `question` (a question, and a conversation and a file when named) and `approval` (yes or no to a change the brain waits to make) are answered by a `reply` line with the same `id`, holding the brain's turn of the conversation or the reason it cannot be asked. `publish`, with an `id` and a `path`, sends up what changed in that file, asks the brain to publish its entry, and is answered by a `published` line with the same `id`; a published entry is synced back at once. `search`, with an `id` and a `query`, is answered by a `found` line with the same `id`: the entries found, each as its path, title, type, score, excerpt and whether the folder holds it, or the reason the brain cannot be searched; it does not wait for a sync. With `brains` (`all`, or a comma list of domains), it searches the brains yours is connected with too, sending them only the words typed: the `found` line then also holds `others` (each brain with its entries, by address, title, excerpt and page), `notAnswering` and `busy`. `brains`, with an `id`, is answered by a `brains` line with the same `id`: the brains yours is connected with, each by its domain and name. `resolve`, with an `id` and an `address` (`@yeehaa.io/post/x`), is answered by a `resolved` line with the same `id`: the entry's title and page, or `not-found` or `not-answering`. Closing the input stops it.
+
+## Link to another brain's entry
+
+A link to an entry of a brain yours is connected with names that brain first: `[[@yeehaa.io/post/scale|Scale Without a Center]]`. In Obsidian and Neovim, typing `[[@` offers the connected brains, then the entries of the one picked; following such a link opens the entry's copy in the vault, read-only, when your brain keeps one; else its page in the browser; else, for an entry that brain shares with yours, its text, read-only. Or it says the brain does not answer or shows no such entry. In Studio's editor, a ⌘-click on one opens, in a new tab, the copy in Studio, read-only, its page, or its shared text.
+
+The drive answers both for a sync client: `.brain/brains` lists the brains its person may link to, the approved ones the brain keeps and has not archived, by domain and name; `.brain/resolve?address=@yeehaa.io/post/x` answers the entry's title and page, from what the brain last heard of a saved link or by asking that brain now. It answers 404 when that brain shows no such entry, and `not-answering` when it does not answer and never gave a page. An editor that can show an entry's text adds `&readable=1`, and is answered first with a copy the brain holds, as the person may see it (`copy`, with its `path` on the drive), and, for a person at trusted or above, with the signed text of an entry a trusted brain shares with this one (`shared`, with its `text`). Without it, the answer is pages only, as older editors read it.
+
+A link to another brain's entry that stops resolving, because the entry is gone or the brain no longer answers, is flagged in the Inbox; the link stays as you wrote it. Your brain resolves an entry that brain shares with yours, not only its public ones, when that brain trusts yours.
 
 ## Related docs
 

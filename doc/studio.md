@@ -51,6 +51,8 @@ Other pages in Home:
 
 - **Inbox** (Admin): see [The Inbox](#the-inbox).
 - **Board** (Trusted, with the `action-board` add-on): the team's action items from conversations, by where they stand.
+- **Opportunities** (Admin, with the `opportunity` add-on): an agenda of the open opportunities. **Act now** lists missed deadlines, deadlines within 14 days and overdue decisions, each led by its next step; **Next steps** lists what you are pursuing, soonest deadline first, and **Done…** asks what comes next; **Decide** lists the leads to judge, newest first, with **Go for it**, **Pass…** (which asks why) and **Start triage**, a walk through them one at a time; **Waiting on others** lists submissions, earliest decision first, flagging those with no decision date. A side overview counts records per status, sums what is in play per currency, notes records without an amount or deadline and lists the latest reasons for passing. A lens narrows it all to investments, grants and calls, or partners and clients.
+- **Memory** (Trusted, from `conversation-memory`): the decisions and insights picked up from chat, newest first, with who decided or stated each, where it came from, whether it still holds, and what it replaced. Entries recorded since a member last looked are marked New.
 
 ### Library
 
@@ -65,6 +67,7 @@ Opening an entry shows it as a document with its properties beside it:
 
 - The title is the heading, edited in place. A new entry's file is named after its title, shown as "Saves as …" with a **Change** link.
 - Entries open in **Source**; **Preview** renders them. Properties fold away with Ctrl/⌘+\ and `?` lists the editor's shortcuts.
+- An entry whose type marks translatable texts, such as a form, has a language switch above its fields: **Original**, each language it has a version in, and **Add language**. In a language, each text shows its original over a box for its translation, fields that are not translated are hidden, and lists cannot be reordered, added to or emptied. The switch counts the texts not yet translated. A save writes each changed language version as the file next to the entry (`form/brand-test.zh-TW.yaml`) and deletes a version left with no text; a version the brain refuses is named under the switch, with why. Versions are reached only from their entry, never listed on their own. An item added to a list whose items translations are matched by gets an id of its own, such as `step-3`. Site Info keeps its section blurbs in the body of its file; Studio edits them as fields and writes them back there.
 - Ctrl/⌘+S saves. Unsaved edits are kept in this browser for a week, per person and entry, and are offered back after a reload; fields that hold credentials are never kept.
 - A save made over a version that changed in the meantime does not overwrite it. The edit is kept as a conflict, which you can apply or dismiss from the editor and which Admins also see in the Inbox.
 
@@ -138,6 +141,7 @@ Sources include:
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
 | Conflicts        | An edit from a Studio save, the drive, a file in `brain-data` or a git pull that was made over an older version and was not saved over the current one. The detail shows the difference. | **Apply this version** (confirms), **Keep current** |
 | Action items     | Blocked action items (with `action-board`).                                                                                                                                              | **Resume**, **Done**, **Drop** (confirms)           |
+| Channel notices  | Notices of what the brain picked up in a chat space that it could not post there (from `conversation-memory`). **Open in Memory** opens the first decision or insight it covers.         | **Post the notice**                                 |
 | Contact requests | New contact form submissions (with `contact`).                                                                                                                                           | **Done**                                            |
 | Quiz results     | Quiz results whose taker left an email (with `quiz`).                                                                                                                                    | **Done**                                            |
 | Recurring checks | Alerts from the brain's scheduled checks. Each stays open until an Admin resolves it.                                                                                                    | Resolve                                             |
@@ -148,7 +152,7 @@ Other plugins add their own, such as mail (`email-workflows`) and FAQs. From an 
 
 Visitors can ask the brain questions at `/ask` and, on sites that show it, from the homepage Ask box. Guest Ask stays off until an Admin switches it on in **Chat → Guest chat**:
 
-- **Turn on guest chat** asks for a monthly budget in dollars (at least $0.05). Each answer is charged what it measurably cost, usually about a cent; the budget starts over on the 1st of each month (UTC). **Change budget** adjusts it while it is on.
+- **Turn on guest chat** opens it on the brain's budget, set under **Brain → Spending**; with none set, it points there. Each answer is charged what it measurably cost, usually about a cent.
 - **Turn off guest chat** stops it at once, without a confirmation.
 - The page shows questions and cost today and this month, screened-out questions and why, and the recent questions with their outcome and cost. **Save as note** keeps a visitor's question as a note.
 

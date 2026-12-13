@@ -169,30 +169,31 @@ brain --remote http://localhost:8080 --token "$MCP_AUTH_TOKEN" status
 
 The `web-chat` interface serves guest chat at `/ask`: site visitors ask questions and the brain answers from its public content. People with an account chat in Studio Chat at `/chat` instead, which is limited to Trusted and Admin users.
 
-Guest chat is off until the owner switches it on in Studio with a monthly budget. While it is off, `/ask` redirects to Studio Chat, or returns `404` when Studio is not installed.
+Guest chat is open while the brain's budget, set under **Brain → Spending**, has money left; there is no separate switch. Until a budget is set, `/ask` redirects to Studio Chat, or returns `404` when Studio is not installed.
 
 ### Switching guest chat on
 
-1. Sign in to Studio as an Admin and open **Chat → Guest chat**.
-2. Choose **Turn on guest chat** and set a monthly budget in USD (at least 0.05).
+1. Sign in to Studio as an Admin and set a budget under **Brain → Spending**, if none is set.
+2. Open **Chat → Guest chat** and choose **Turn on guest chat**.
 3. Confirm. The brain rebuilds every built site, so the homepage Ask box appears with `/ask`.
 
-**Turn off guest chat** stops it in one step, without a confirmation, and the sites are rebuilt without the Ask box. Turning it on again reuses the last budget. One switch and one budget cover the site and its preview host.
+**Turn off guest chat** stops it in one step, without a confirmation, and the sites are rebuilt without the Ask box. One switch covers the site and its preview host.
 
-Each answer is charged what it measurably cost, or a fixed cap when the cost cannot be measured, and the budget starts over on the 1st of each month (UTC). Once the month's budget is spent, guest questions are refused until the next month or a higher budget. Per-visitor and site-wide rate limits apply as well.
+Each answer holds a fixed cap on the brain's budget while it runs, and is charged what it measurably cost, or the cap when the cost cannot be measured. Once the brain's budget for the month (or its daily ceiling) is used, guest questions are refused until it starts over or the budget is raised. Per-visitor and site-wide rate limits apply as well.
 
 Configuration can only block guest chat, not switch it on: `plugins.web-chat.guest: false` keeps it off whatever Studio says, and `guest: local-test` is a loopback-only convention for local testing.
 
 ### What guests see
 
 - **Welcome and topics**: the `ask-content` entity (`brain-data/ask-content/ask-content.md`, `visibility: public`) supplies the introduction, an optional `title`, and `topics` buttons for `/ask`, the homepage Ask box, and the dashboard's Ask tab (`plugins.dashboard.ask: true`).
+- **On a site page**: a site package presents the box with `AskBox` from `@rizom/site`, and its suggested questions with `AskQuestions`. A click on one puts the question in the box and opens it; the visitor still sends it.
 - **Screening**: each question is first judged against the brain's public topics and the `ask-content` introduction. An off-topic, abusive, harmful, or injection question gets the site's optional `refusal` line instead of an answer.
 - **Provider refusals**: when the AI provider declines a question on content policy, the guest sees "The AI provider declined this request. Try rephrasing your message." as an error, never as an answer.
 - **Network answers**: a guest turn may use `network_ask` to ask approved peer brains. Each peer answers at public level, within its own `a2a.publicAsks` daily limits (see [A2A](#a2a)).
 
 ### The guest monitor
 
-**Chat → Guest chat** in Studio is also the monitor: whether guest chat is on, this month's budget and charges, questions and measured cost today, questions screened out by reason, answers given unscreened because screening failed, and the recent questions. An Admin can save a recent question as a note.
+**Chat → Guest chat** in Studio is also the monitor: whether guest chat is on, the brain's budget and what it has spent this month, questions and measured cost today, questions screened out by reason, answers given unscreened because screening failed, and the recent questions. An Admin can save a recent question as a note.
 
 See the [web chat README](https://github.com/rizom-ai/brains/blob/main/interfaces/web-chat/README.md) for the guest API, origins, and page composition.
 
@@ -392,33 +393,57 @@ Public users can chat, but their platform attachments are not downloaded or pass
 
 ## Email
 
-The `email` interface, part of the `chat` bundle, sends the brain's email through [Resend](https://resend.com) and can read a mailbox over IMAP.
+The `email` interface, part of the `chat` bundle, sends the brain's email through [Resend](https://resend.com) or any SMTP relay, and can read a mailbox over IMAP.
 
 ### Outbound mail
 
 Outbound mail carries the first-passkey setup link, invitations, notifications, and other alerts. `brain init` writes this configuration, reading three values from `.env`:
 
 ```bash
-SETUP_EMAIL_TO=you@example.com        # where the setup link and notifications go
-SETUP_EMAIL_API_KEY=re_...            # Resend API key
-SETUP_EMAIL_FROM=brain@example.com    # a sender verified in Resend
+MAIL_TO=you@example.com        # where the setup link and notifications go
+MAIL_API_KEY=re_...            # Resend API key
+MAIL_FROM=brain@example.com    # a sender verified in Resend
 ```
 
 ```yaml
 plugins:
   auth-service:
-    setupEmail: ${SETUP_EMAIL_TO}
+    setupEmail: ${MAIL_TO}
   notifications:
     defaultRecipient:
       type: email
-      address: ${SETUP_EMAIL_TO}
+      address: ${MAIL_TO}
   email:
     transport: resend
-    apiKey: ${SETUP_EMAIL_API_KEY}
-    from: ${SETUP_EMAIL_FROM}
+    apiKey: ${MAIL_API_KEY}
+    from: ${MAIL_FROM}
 ```
 
+Until 0.3.0 each is also read under its former name, `SETUP_EMAIL_TO`, `SETUP_EMAIL_API_KEY` or `SETUP_EMAIL_FROM`, and a brain started with only the former name set says so once.
+
 All three may stay unset. Without `apiKey` or `from` the brain logs a warning and sends no mail: it logs the setup link instead, and invitations are shared as manual links.
+
+Every message goes out under the brain's own name, from its anchor profile, before the `from` address: a brain named The Fourth sends as `The Fourth <brain@example.com>`. A name written in `from` is used only while the brain has none.
+
+#### Through an SMTP relay
+
+Any provider that accepts SMTP can send instead of Resend. Set `transport: smtp` and the relay's `smtp` block; `from` must be an address the relay lets you send from:
+
+```yaml
+plugins:
+  email:
+    transport: smtp
+    from: brain@example.com
+    smtp:
+      host: smtp.example.com
+      port: 587 # STARTTLS, required; 465 for implicit TLS
+      user: ${SMTP_USER}
+      password: ${SMTP_PASSWORD}
+```
+
+Add the variables you reference to `.env.schema`, and to `env.secret` in `config/deploy.yml` for a deployed brain. Without `host` or `from`, the brain sends no mail, as above.
+
+A temporary refusal or a connection that never got through is tried twice more, a few seconds apart; a permanent refusal fails at once. Many cloud hosts block outbound ports 25 and 465, so a relay on 587 is the usual choice.
 
 ### Inbound mail
 
@@ -440,7 +465,10 @@ plugins:
       mailbox: INBOX # default
       pollMode: idle # default; or interval
       pollIntervalMs: 60000 # default, for interval mode
+      backfillDays: 14 # optional; first run reads this many days back
 ```
+
+The first run starts from now: mail already in the mailbox is left alone, and only mail that arrives afterwards is triaged. To triage recent mail as well, set `backfillDays`; the first run then reads the mail received within that many days, and nothing older. The same holds when the mail server rebuilds the mailbox (a new UIDVALIDITY).
 
 A message is acknowledged, and the mailbox cursor moves past it, only once a handler has taken it; until then it waits in the mailbox. A sender whose address belongs to a known person is matched to that person.
 
@@ -450,7 +478,7 @@ The handler is the opt-in `email-workflows` capability, which is in no bundle:
 add: [email-workflows, unified-inbox]
 ```
 
-It discards obvious bulk mail before any model call and classifies every other message into a `restricted` `mail-item` entity: a title, a short derived summary, a category (`opportunity`, `recruiting`, `work`, `administrative`, `personal`), a priority, and whether it needs a reply. Items appear in the Inbox, where **Done** marks one handled and **Dismiss** archives it, and in the **Mail Items** collection in Studio. The message itself stays in the mailbox: the brain stores no body, exact subject, or addresses, and reads the original from the mailbox on demand when you open an item.
+It classifies every message into a `restricted` `mail-item` entity: a title, a short derived summary, a category (`opportunity`, `recruiting`, `work`, `administrative`, `personal`), a priority, and whether it needs a reply. Only spam is dropped. Newsletters and other list mail are kept at low priority with no reply needed and stay out of the Inbox; they remain in the **Mail Items** collection. Other items appear in the Inbox, where **Done** marks one handled and **Dismiss** archives it, and in the **Mail Items** collection in Studio. The message itself stays in the mailbox: the brain stores no body, exact subject, or addresses, and reads the original from the mailbox on demand when you open an item.
 
 The brain does not reply to mail. Reply drafting is not part of the shipped capability; see the [email-workflows README](https://github.com/rizom-ai/brains/blob/main/plugins/email-workflows/README.md).
 
@@ -511,6 +539,8 @@ A2A also exposes the approved public directory at `/.well-known/agent-directory.
 
 Being asked is bounded. Public A2A callers answer under a daily allowance kept in runtime state: `a2a.publicAsks` sets `perCallerPerDay` (60) and `tokensPerCallerPerDay` (300000) per caller domain, `perDay` (600) and `tokensPerDay` (3000000) for all public callers together, and `enabled` as the switch that stops answering public questions at all. Unsigned callers share one anonymous allowance; trusted callers are not counted. A caller over its allowance gets a failed task whose message says why, which an asking brain treats as no answer.
 
+Any brain may also search this brain's entries over the entity-sharing extension, with no model: it gets public, published entries, and shared ones too when this brain trusts it, each as its title, excerpt and page, never its text. Searches are bounded by the brain searched: `a2a.searchesPerCallerPerHour` (60) per caller domain, unsigned callers counted together, and every search also counts against the `a2a.publicAsks` daily allowance, trusted callers included. Past either, the answer is HTTP 429 `{ "error": "busy", "retryAfterSeconds": … }`, and an asking brain leaves that brain alone until then.
+
 Manual smoke test:
 
 ```bash
@@ -536,8 +566,8 @@ The chat REPL is useful for quick local testing because it runs against the same
 | MCP HTTP unauthorized        | For OAuth clients, clear stale client auth and repeat the browser/passkey flow. For local-only static-token mode, pass `MCP_AUTH_TOKEN` as a bearer token. |
 | Discord bot does not respond | Check all three Discord credentials, Message Content Intent, bot permissions, `requireMention`, and `allowedChannels`.                                     |
 | Slack app does not respond   | Check bot/app or signing-secret credentials, installed scopes, Socket Mode/webhook setup, `requireMention`, and `allowedChannels`.                         |
-| `/ask` redirects to `/chat`  | Guest chat is off. Switch it on in Studio under **Chat → Guest chat**, and check that `plugins.web-chat.guest` is not `false`.                             |
-| No email is sent             | Check `SETUP_EMAIL_API_KEY` and `SETUP_EMAIL_FROM`; without them the brain logs a warning and the setup link.                                              |
+| `/ask` redirects to `/chat`  | Guest chat is off. Set a budget in Studio under **Brain → Spending**, and check that `plugins.web-chat.guest` is not `false`.                              |
+| No email is sent             | Check `MAIL_API_KEY` and `MAIL_FROM`; without them the brain logs a warning and the setup link.                                                            |
 | Inbound mail does not appear | Check the `imap` block and credentials, and that `email-workflows` is added; unhandled mail waits in the mailbox.                                          |
 | A2A card missing             | Ensure `a2a` is enabled and the brain serves HTTP, on its domain or locally.                                                                               |
 | Remote CLI command fails     | Use `brain --remote <url> --token <token> ...` and verify `/mcp` is reachable.                                                                             |

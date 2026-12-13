@@ -78,7 +78,7 @@ Entities are **NOT** defined in the shell package. Instead:
 
 2. **Plugins define their entities**:
    - `@brains/link` → `link` (web content capture)
-   - `@brains/conversation-memory` → `summary`, `decision`, `action-item` (conversation memory)
+   - `@brains/conversation-memory` → `decision`, `insight`, `action-item`, `summary` (conversation memory)
    - `@brains/topics` → `topic` (extracted topics)
 
 Each entity package is responsible for:
@@ -392,9 +392,11 @@ const siteInfoBodySchema = z.object({
     .optional()
     .describe("Whether to display logo instead of title text in header"),
   themeMode: z
-    .enum(["light", "dark"])
+    .enum(["light", "dark", "system"])
     .optional()
-    .describe("Default theme mode"),
+    .describe(
+      "Default theme mode: light, dark, or system to follow each visitor's own preference",
+    ),
   cta: z
     .object({
       heading: z.string().describe("Main CTA heading text"),
@@ -417,7 +419,7 @@ const siteInfoBodySchema = z.object({
 type SiteInfoBody = z.infer<typeof siteInfoBodySchema>;
 ```
 
-`site-info` is a singleton declared with `defineEntity`, whose metadata is this schema. The site's canonical URL comes from the brain's configuration, not from site-info. The file states the CTA as flat `ctaHeading`, `ctaButtonText`, and `ctaButtonLink` header keys, and the CTA subtitle, section blurbs, and translations as body sections.
+`site-info` is a singleton declared with `defineEntity`, whose metadata is this schema. The site's canonical URL comes from the brain's configuration, not from site-info. The file states the CTA as flat `ctaHeading`, `ctaButtonText`, and `ctaButtonLink` header keys, and the CTA subtitle and section blurbs as body sections. The site in another language is site-info's language version, `site-info/site-info.<lang>.yaml`, holding the header's translated title, description, copyright and CTA keys (see [plans/translations.md](https://github.com/rizom-ai/brains/blob/main/docs/plans/translations.md)); `translations` is the old block, read until it is moved.
 
 Managed by: `@brains/site-info`; consumed by `@brains/site-builder-plugin`.
 
@@ -459,7 +461,7 @@ type LinkEntity = EntityOf<typeof link>;
 
 ### SummaryEntity
 
-Narrative conversation summaries. All conversation context lives in a typed `metadata` object; the body holds the chronological summary entries:
+Narrative conversation summaries written by earlier versions. Nothing writes new ones; stored summaries stay readable. All conversation context lives in a typed `metadata` object; the body holds the chronological summary entries:
 
 ```typescript
 const summaryMetadataSchema = z.object({

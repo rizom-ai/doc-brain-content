@@ -10,6 +10,8 @@ description: "What a brain does today, from knowledge and publishing to interfac
 
 `brains` is a self-hosted AI knowledge system built around content you own. A brain can collect and search knowledge, help create durable material, expose that knowledge to people and other agents, and publish selected content.
 
+This page describes how a brain is put together. For what it lets you do and how far along each part is (Production, Shipped, Pilot or Planned), see [Capabilities](/docs/capabilities), generated from the capability catalog.
+
 There is one configurable brain. It composes from nine capability bundles plus the policy-only `team` bundle.
 
 | Bundle       | Purpose                                                                                            |
@@ -102,14 +104,14 @@ The WebDAV drive serves the brain's entities on `/dav` as the same folders and f
 - Discord, Slack, and Matrix adapters through one Chat SDK interface;
 - email transport for setup links, invitations, and notifications, with an optional IMAP mailbox for inbound mail;
 - notification delivery;
-- conversation summaries, decisions, and action items, which stay in the Library;
+- conversation memory: action items, decisions, and, with `captureInsights` on, insights picked up from the configured chat spaces; decisions and insights show on the Memory page in Studio, action items on the Board with `action-board`;
 - FAQ capture of reusable questions and answers.
 
 The live Inbox remains core-owned. Dashboard is a web rendering and notifications are a chat delivery channel; neither owns the underlying projection. See [Interface Setup](/docs/interface-setup) for each channel.
 
 ### Public Ask
 
-Visitors can ask the brain questions at `/ask` and, on sites that show it, from the homepage Ask box. Guest Ask stays off until the owner switches it on in Studio with a monthly budget; each guest question is screened against the site's public topics before it is answered. The `ask-content` entry holds the welcome copy and suggested questions ([details](https://github.com/rizom-ai/brains/blob/main/interfaces/web-chat/README.md)).
+Visitors can ask the brain questions at `/ask` and, on sites that show it, from the homepage Ask box. Guest Ask stays off until the owner switches it on in Studio, and spends from the brain's budget; each guest question is screened against the site's public topics before it is answered. The `ask-content` entry holds the welcome copy and suggested questions ([details](https://github.com/rizom-ai/brains/blob/main/interfaces/web-chat/README.md)).
 
 Other brains ask over A2A. Public A2A questions are bounded by `plugins.a2a.publicAsks`: daily question and answer-token limits per caller and for all public callers together, plus an `enabled` switch that refuses them all.
 
@@ -162,39 +164,43 @@ The team recipe explicitly adds `docs` and `action-board`, the shared Board wher
 
 These catalog members belong to no bundle and are selected with `add`:
 
-| Member             | What it adds                                                                                                                                                                                                                         |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `seminar`          | Seminars: `seminar_hold` puts one question to every approved peer brain and keeps their exchange, openings to closing, as a `seminar` entry. A live question about the peers' work goes to them, and each answer stays its author's. |
-| `book`             | An author's works as read-only, citable books and sections; answers about the works cite the sections they draw on.                                                                                                                  |
-| `docs`             | Documentation as first-class markdown `doc` entries.                                                                                                                                                                                 |
-| `guides`           | Moving-in guides: walkthroughs for kinds of brain users.                                                                                                                                                                             |
-| `email-workflows`  | Triage of the inbound mailbox: bulk mail is discarded, meaningful mail becomes a restricted `mail-item` in the Inbox, and the original stays in the mailbox.                                                                         |
-| `action-board`     | The team's Board over action items, with blocked items in the Inbox and moves from chat.                                                                                                                                             |
-| `contact`          | Private contact intake for the brain's public pages.                                                                                                                                                                                 |
-| `quiz`             | Quizzes on the brain's site, with results kept as records.                                                                                                                                                                           |
-| `assessment`       | Assessment outputs and capability-profile analysis.                                                                                                                                                                                  |
-| `wishlist`         | Tracking of requests the brain could not fulfill.                                                                                                                                                                                    |
-| `linkedin-import`  | Importing the owner's LinkedIn profile into the Anchor profile from Studio.                                                                                                                                                          |
-| `oauth-broker`     | A managed OAuth broker: one central callback per provider, with one-time grants for instance brains.                                                                                                                                 |
-| `atproto-registry` | The canonical AT Protocol lexicon registry, for the one brain that is the lexicon authority.                                                                                                                                         |
+| Member             | What it adds                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `seminar`          | Seminars: `seminar_hold` puts one question to every approved peer brain and keeps their exchange, openings to closing, as a `seminar` entry. A live question about the peers' work goes to them, and each answer stays its author's.                                                                                                                                 |
+| `book`             | An author's works as read-only, citable books and sections; answers about the works cite the sections they draw on.                                                                                                                                                                                                                                                  |
+| `docs`             | Documentation as first-class markdown `doc` entries.                                                                                                                                                                                                                                                                                                                 |
+| `guides`           | Moving-in guides: walkthroughs for kinds of brain users.                                                                                                                                                                                                                                                                                                             |
+| `email-workflows`  | Triage of the inbound mailbox: spam is dropped, other mail becomes a restricted `mail-item` in the Inbox (bulk mail kept at low priority, outside it), and the original stays in the mailbox.                                                                                                                                                                        |
+| `action-board`     | The team's Board over action items, with blocked items in the Inbox and moves from chat.                                                                                                                                                                                                                                                                             |
+| `contact`          | Private contact intake for the brain's public pages.                                                                                                                                                                                                                                                                                                                 |
+| `quiz`             | Quizzes on the brain's site, with results kept as records.                                                                                                                                                                                                                                                                                                           |
+| `assessment`       | Assessment outputs and capability-profile analysis.                                                                                                                                                                                                                                                                                                                  |
+| `wishlist`         | Tracking of requests the brain could not fulfill.                                                                                                                                                                                                                                                                                                                    |
+| `opportunity`      | The opportunity pipeline: one restricted record per grant, fellowship, programme, call, client or partnership, with its status, dates and applicant, and Dashboard lists of what is due and what is waiting on a decision. The Opportunities agenda in Studio lists what to act on now, the next steps, what to decide and what waits on others, beside an overview. |
+| `linkedin-import`  | Importing the owner's LinkedIn profile into the Anchor profile from Studio.                                                                                                                                                                                                                                                                                          |
+| `discussions`      | Discussions of the brain's work elsewhere: threads that link to its domains, kept as restricted `discussion` records and listed in the Inbox while they are new or have unseen comments. Needs a source such as `hacker-news`.                                                                                                                                       |
+| `hacker-news`      | Hacker News as a discussions source: stories and comments that link to the brain's domains, checked every 15 minutes, with their newest comments shown in the Inbox. Read-only.                                                                                                                                                                                      |
+| `oauth-broker`     | A managed OAuth broker: one central callback per provider, with one-time grants for instance brains.                                                                                                                                                                                                                                                                 |
+| `atproto-registry` | The canonical AT Protocol lexicon registry, for the one brain that is the lexicon authority.                                                                                                                                                                                                                                                                         |
 
 See [Seminars](/docs/seminars) for `seminar`, [Interface Setup](/docs/interface-setup#inbound-mail) for `email-workflows`, and [Publishing Integrations and Site Add-ons](/docs/publishing-integrations) for `contact`, `quiz`, `linkedin-import`, and `oauth-broker`.
 
 ## Shared system tools
 
-| Tool                | Purpose                                          |
-| ------------------- | ------------------------------------------------ |
-| `system_search`     | Semantic search across selected content types    |
-| `system_get`        | Retrieve one item by ID, slug, or title          |
-| `system_list`       | List a known content type with filters           |
-| `system_create`     | Save text, a URL, an upload, or a prior response |
-| `system_generate`   | Generate content or media artifacts              |
-| `system_update`     | Change fields, visibility, status, or content    |
-| `system_delete`     | Delete an item when the caller has permission    |
-| `system_analytics`  | Return aggregate content or plugin reports       |
-| `system_job_status` | Check background-job progress and results        |
-| `system_status`     | Report brain and service status                  |
-| `inbox_list`        | Read the live operator-attention projection      |
+| Tool                   | Purpose                                                           |
+| ---------------------- | ----------------------------------------------------------------- |
+| `system_search`        | Semantic search across selected content types                     |
+| `system_get`           | Retrieve one item by ID, slug, or title                           |
+| `system_list`          | List a known content type with filters                            |
+| `system_create`        | Save text, a URL, an upload, or a prior response                  |
+| `system_generate`      | Generate content or media artifacts                               |
+| `system_update`        | Change fields, visibility, status, or content                     |
+| `system_delete`        | Delete an item when the caller has permission                     |
+| `system_analytics`     | Return aggregate content or plugin reports                        |
+| `system_job_status`    | Check background-job progress and results                         |
+| `system_status`        | Report brain and service status                                   |
+| `system_convert-links` | Write links to entries in the one full form, report first (admin) |
+| `inbox_list`           | Read the live operator-attention projection                       |
 
 State-changing actions use confirmation and permission checks. Reads and writes are visibility-aware.
 

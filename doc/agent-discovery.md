@@ -101,7 +101,7 @@ export const agentStatusSchema = z
 ```
 
 Frontmatter fields include `brainName`, `url`, `status`, `discoveredAt`, and
-optional ATProto provenance (`repoDid`, `brainDid`, `cardUri`, `cardCid`).
+optional ATProto provenance (`repoDid`, `brainDid`, `cardUri`).
 Stored and queried via `AgentDataSource`
 (`entities/agent-discovery/src/datasources/agent-datasource.ts`), which can
 filter by `status` and sorts by `discoveredAt DESC`.
@@ -252,7 +252,7 @@ contacts take part. See
   canary, discovery must be corrected to known-peer monitoring so an unknown valid
   card cannot create an approved or implicitly trusted relationship. Configurable
   allow/deny filters and later ingestion/feed work follow only after that gate.
-- **Trust calibration in real use** — [Identity and trust](https://github.com/rizom-ai/brains/blob/main/docs/plans/identity-and-trust.md).
+- **Trust calibration in real use** — [Identity and trust](https://github.com/rizom-ai/brains/blob/main/docs/architecture/identity-and-trust.md).
   Signed transport and runtime identity are shipped; sustained collective use must
   now show whether peer grants, attribution, and review surfaces communicate the
   right trust boundaries.

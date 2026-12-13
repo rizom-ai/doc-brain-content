@@ -202,7 +202,7 @@ ollama pull embeddinggemma-2:270m
 ollama serve
 ```
 
-A `local:` text model (`model: local:qwen3:14b`) needs the runtime to serve a context long enough for agent prompts, which run to about 28k tokens; Ollama's default cuts them silently. A brain whose `model` and `embeddingModel` are both `local:` starts without a provider key.
+A `local:` text model (`model: local:qwen3:14b`) needs the runtime to serve a context long enough for agent prompts, which run to about 28k tokens; Ollama's default cuts them silently. A brain whose `model` and `embeddingModel` are both `local:` starts without a provider key. Local text models are less reliable than the cloud default on long edits: on the reference test bed they still fail rewriting documents of 7 KB and 17 KB that the default model handles.
 
 ```sh
 ollama pull qwen3:14b
@@ -238,7 +238,7 @@ modelRuntime:
 
 ### `imageModel`
 
-The model that generates images, as `provider:model`: `openai:` and `google:` models use the provider's key, and a `local:` model runs on the model runtime's OpenAI-compatible images API, which needs `modelRuntime.url`. Without `imageModel`, images are generated with OpenAI's default image model. The deploy does not pull a `local:` image model: the runtime's image backend loads its own model.
+The model that generates images, as `provider:model`: `openai:` and `google:` models use the provider's key, and a `local:` model runs on the model runtime's OpenAI-compatible images API, which needs `modelRuntime.url`. Without `imageModel`, images are generated with OpenAI's default image model. The deploy does not pull a `local:` image model: the runtime's image backend loads its own model. The `models` accessory the deploy runs is Ollama, which serves no images API, so a deployed brain with a `local:` image model needs an image backend at `modelRuntime.url` of its own.
 
 ```yaml
 imageModel: local:z-image-turbo
@@ -256,6 +256,19 @@ embedding:
 ```
 
 Semantic-only operations fail clearly while indexing is disabled.
+
+### `jobQueue`
+
+How many background jobs the brain's worker runs at once. `workerConcurrency` sets the shared slots, 1 to 32, default 4: every job type without slots of its own takes turns in them. `slots` gives a job type slots of its own beside the shared ones, 1 to 64, so its jobs never wait behind the brain's own work and never hold it up. Use it for jobs that mostly wait on another service, such as drawing with an AI image model.
+
+```yaml
+jobQueue:
+  workerConcurrency: 6
+  slots:
+    paperstage-piece:draw: 20
+```
+
+A package can give its own job types slots of their own; `slots` here overrides them. Paperstage's drawing, redrawing and outline writing (`paperstage-piece:draw`, `paperstage-piece:redraw`, `paperstage:write-outline`) have 12 each.
 
 ### `mode`
 
@@ -313,6 +326,24 @@ brain: "@acme/brain"
 
 See [External Package Authoring](/docs/external-plugin-authoring). Keep secrets in environment interpolation, not in package defaults. External packages do not create policy bundles in the canonical definition.
 
+### `conversation-memory`
+
+Conversation memory (in the `chat` bundle) picks up action items and decisions from the chat spaces listed under [`spaces`](#spaces), and insights when `captureInsights` is on:
+
+```yaml
+plugins:
+  conversation-memory:
+    captureInsights: true
+    memoryVisibility: shared
+```
+
+| Option             | Default      | Meaning                                                                                                                                     |
+| ------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `captureInsights`  | `false`      | Also pick up insights: what the group found out and now relies on.                                                                          |
+| `memoryVisibility` | `restricted` | Visibility of the action items, decisions and insights it picks up: `public`, `shared` or `restricted` (`private` is read as `restricted`). |
+
+The `team` bundle sets `memoryVisibility: shared`. With no `spaces`, nothing is picked up.
+
 ## Principals and permissions
 
 Top-level principal seeds:
@@ -325,7 +356,7 @@ anchors:
 trusted:
   - "discord:456"
 spaces:
-  - "discord:guild:channel"
+  - "discord:789"
 ```
 
 Structured permissions:
@@ -350,6 +381,14 @@ permissions:
 
 Principal seeds are unioned. Effective policy follows plugin, definition, bundle, then instance precedence, subject to validation that publishing cannot be looser than updating.
 
+### `spaces`
+
+`spaces` lists the team's shared chat channels, as `<platform>:<channel id>` selectors such as `discord:789` or `slack:C0123`; `*` matches any run of characters (`discord:*`). It defaults to none. In a listed channel:
+
+- anyone who would otherwise be `public` counts as `trusted`; it never grants `admin`;
+- the chat interface keeps what people write there, not only what is addressed to the brain, as one conversation per channel, threads included;
+- [`conversation-memory`](#conversation-memory) picks up action items, decisions and, with `captureInsights`, insights from those messages.
+
 ## Environment interpolation
 
 `${NAME}` references are resolved from the environment. Unset values are removed rather than converted to the string `"undefined"`.
@@ -367,25 +406,26 @@ The generated `.env.schema` declares every variable in the table below except `M
 
 Every integration is optional and stays off until its credentials are set. Some variables are read by the brain directly; the rest take effect only where `brain.yaml` references them.
 
-| Variables                                                                                                                              | Switches on                                                                                                | Wiring                                                                                                    |
-| -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`                                                                  | Models of that provider                                                                                    | Read directly; needed for each provider the configured models use                                         |
-| `GIT_SYNC_TOKEN`                                                                                                                       | Git remote for `directory-sync`                                                                            | `plugins.directory-sync.git.authToken`                                                                    |
-| `SETUP_EMAIL_TO`, `SETUP_EMAIL_API_KEY`, `SETUP_EMAIL_FROM`                                                                            | Setup links, invitations, and email notifications through Resend                                           | Wired by the `personal`, `professional`, and `team` recipes into `auth-service`, `notifications`, `email` |
-| `IMAP_USER`, `IMAP_PASSWORD`                                                                                                           | An inbound mailbox, which the `email-workflows` add-on triages                                             | `plugins.email.imap` (`host`, `port`, `user`, `password`)                                                 |
-| `DISCORD_BOT_TOKEN`, `DISCORD_PUBLIC_KEY`, `DISCORD_APPLICATION_ID`                                                                    | The Discord chat adapter                                                                                   | Read directly when all three are set                                                                      |
-| `SLACK_BOT_TOKEN`, `SLACK_APP_TOKEN`                                                                                                   | The Slack chat adapter                                                                                     | `plugins.chat.adapters.slack`                                                                             |
-| `MATRIX_BASE_URL`, `MATRIX_USER_ID`, `MATRIX_PASSWORD`                                                                                 | The Matrix chat adapter                                                                                    | Read directly; without a password the bot asks the brain's own homeserver                                 |
-| `MATRIX_HOMESERVER_URL`, `MATRIX_SERVER_NAME`, `MATRIX_DATA_DIR`, `MATRIX_PUBLIC_URL`                                                  | The brain's own homeserver (`matrix` bundle)                                                               | Read directly; the generated deploy sets them                                                             |
-| `ATPROTO_APP_PASSWORD`                                                                                                                 | AT Protocol publishing and discovery (`federation`)                                                        | Read directly                                                                                             |
-| `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_ORGANIZATION_ID`                                                                                    | Publishing social posts to LinkedIn, as a person or an organization                                        | `plugins.social-media.linkedin.accessToken` and `.organizationId`                                         |
-| `LINKEDIN_IMPORT_CLIENT_ID`, `LINKEDIN_IMPORT_CLIENT_SECRET`, or `LINKEDIN_IMPORT_BROKER_SECRET`                                       | The `linkedin-import` add-on, with its own LinkedIn app or through the broker                              | `plugins.linkedin-import.oauth` or `plugins.linkedin-import.broker`                                       |
-| `ACCOUNT_SETTINGS_ENCRYPTION_KEY`                                                                                                      | Encrypted per-account plugin settings; required when a plugin declares them                                | Read directly                                                                                             |
-| `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ANALYTICS_SITE_TAG`, `CLOUDFLARE_ANALYTICS_BEACON_TOKEN`                  | Site traffic snapshots and reports (`analytics`); the beacon token only without Cloudflare automatic setup | `plugins.analytics.cloudflare` (`accountId`, `apiToken`, `siteTag`, `beaconToken`)                        |
-| `UNSPLASH_ACCESS_KEY`                                                                                                                  | Stock-photo search (`stock-photo`)                                                                         | `plugins.stock-photo.apiKey`                                                                              |
-| `BUTTONDOWN_API_KEY`                                                                                                                   | Newsletter delivery through Buttondown                                                                     | `plugins.newsletter.provider` with `type: buttondown`, `apiKey`                                           |
-| `RESEND_API_KEY`, `RESEND_NEWSLETTER_SEGMENT_ID`, `RESEND_NEWSLETTER_FROM`, `RESEND_NEWSLETTER_REPLY_TO`, `RESEND_NEWSLETTER_TOPIC_ID` | Newsletter delivery through Resend                                                                         | `plugins.newsletter.provider` with `type: resend`, `apiKey`, `segmentId`, `from`, `replyTo`, `topicId`    |
-| `MCP_AUTH_TOKEN`                                                                                                                       | A static MCP HTTP token for local development; a production brain refuses it                               | Read directly                                                                                             |
+| Variables                                                                                                                              | Switches on                                                                                                                            | Wiring                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`                                                                  | Models of that provider                                                                                                                | Read directly; needed for each provider the configured models use                                         |
+| `GIT_SYNC_TOKEN`                                                                                                                       | Git remote for `directory-sync`                                                                                                        | `plugins.directory-sync.git.authToken`                                                                    |
+| `MAIL_TO`, `MAIL_API_KEY`, `MAIL_FROM`                                                                                                 | Setup links, invitations, and email notifications through Resend                                                                       | Wired by the `personal`, `professional`, and `team` recipes into `auth-service`, `notifications`, `email` |
+| `IMAP_USER`, `IMAP_PASSWORD`                                                                                                           | An inbound mailbox, which the `email-workflows` add-on triages                                                                         | `plugins.email.imap` (`host`, `port`, `user`, `password`)                                                 |
+| `DISCORD_BOT_TOKEN`, `DISCORD_PUBLIC_KEY`, `DISCORD_APPLICATION_ID`                                                                    | The Discord chat adapter                                                                                                               | Read directly when all three are set                                                                      |
+| `SLACK_BOT_TOKEN`, `SLACK_APP_TOKEN`                                                                                                   | The Slack chat adapter                                                                                                                 | `plugins.chat.adapters.slack`                                                                             |
+| `MATRIX_BASE_URL`, `MATRIX_USER_ID`, `MATRIX_PASSWORD`                                                                                 | The Matrix chat adapter                                                                                                                | Read directly; without a password the bot asks the brain's own homeserver                                 |
+| `MATRIX_HOMESERVER_URL`, `MATRIX_SERVER_NAME`, `MATRIX_DATA_DIR`, `MATRIX_PUBLIC_URL`                                                  | The brain's own homeserver (`matrix` bundle)                                                                                           | Read directly; the generated deploy sets them                                                             |
+| `ATPROTO_APP_PASSWORD`                                                                                                                 | AT Protocol publishing and discovery (`federation`)                                                                                    | Read directly                                                                                             |
+| `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_ORGANIZATION_ID`                                                                                    | Publishing social posts to LinkedIn, as a person or an organization                                                                    | `plugins.social-media.linkedin.accessToken` and `.organizationId`                                         |
+| `LINKEDIN_IMPORT_CLIENT_ID`, `LINKEDIN_IMPORT_CLIENT_SECRET`, or `LINKEDIN_IMPORT_BROKER_SECRET`                                       | The `linkedin-import` add-on, with its own LinkedIn app or through the broker                                                          | `plugins.linkedin-import.oauth` or `plugins.linkedin-import.broker`                                       |
+| `LINKEDIN_PUBLISHING_CLIENT_ID` and `LINKEDIN_PUBLISHING_CLIENT_SECRET`                                                                | The `linkedin-publishing` add-on: the LinkedIn app the brain publishes posts with                                                      | `plugins.linkedin-publishing.oauth`                                                                       |
+| `BRAIN_ENCRYPTION_KEY`                                                                                                                 | Encrypts the secrets the brain stores: per-account plugin settings, required when a plugin declares them, and the Matrix keys it holds | Read directly                                                                                             |
+| `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ANALYTICS_SITE_TAG`, `CLOUDFLARE_ANALYTICS_BEACON_TOKEN`                  | Site traffic snapshots and reports (`analytics`); the beacon token only without Cloudflare automatic setup                             | `plugins.analytics.cloudflare` (`accountId`, `apiToken`, `siteTag`, `beaconToken`)                        |
+| `UNSPLASH_ACCESS_KEY`                                                                                                                  | Stock-photo search (`stock-photo`)                                                                                                     | `plugins.stock-photo.apiKey`                                                                              |
+| `BUTTONDOWN_API_KEY`                                                                                                                   | Newsletter delivery through Buttondown                                                                                                 | `plugins.newsletter.provider` with `type: buttondown`, `apiKey`                                           |
+| `RESEND_API_KEY`, `RESEND_NEWSLETTER_SEGMENT_ID`, `RESEND_NEWSLETTER_FROM`, `RESEND_NEWSLETTER_REPLY_TO`, `RESEND_NEWSLETTER_TOPIC_ID` | Newsletter delivery through Resend                                                                                                     | `plugins.newsletter.provider` with `type: resend`, `apiKey`, `segmentId`, `from`, `replyTo`, `topicId`    |
+| `MCP_AUTH_TOKEN`                                                                                                                       | A static MCP HTTP token for local development; a production brain refuses it                                                           | Read directly                                                                                             |
 
 For example, LinkedIn publishing:
 
@@ -396,7 +436,7 @@ plugins:
       accessToken: ${LINKEDIN_ACCESS_TOKEN}
 ```
 
-A deployed container receives only the variables listed under `env.secret` in `config/deploy.yml`. The generated list covers the provider keys, `GIT_SYNC_TOKEN`, the Discord variables, `ATPROTO_APP_PASSWORD`, and `SETUP_EMAIL_*`; add any other integration's variables there and push them with `brain secrets:push` (see the [Deployment Guide](/docs/deployment-guide#configdeployyml)).
+A deployed container receives only the variables listed under `env.secret` in `config/deploy.yml`. The generated list covers the provider keys, `GIT_SYNC_TOKEN`, the Discord variables, `ATPROTO_APP_PASSWORD`, and `MAIL_*`; add any other integration's variables there and push them with `brain secrets:push` (see the [Deployment Guide](/docs/deployment-guide#configdeployyml)).
 
 ## Recipes
 

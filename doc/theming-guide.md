@@ -74,7 +74,7 @@ Tokens live inside CSS cascade layers. `theme-base` declares the layer order
 `@layer theme-override`. `:root` holds the light-mode values and
 `[data-theme="dark"]` overrides them. **Pages open in dark mode**: the site
 HTML generator sets `data-theme="dark"` on `<html>` unless the site sets a
-`themeMode` or the visitor has stored a preference. The example below uses the
+`themeMode` (`light`, or `system` to follow the visitor's own light or dark preference) or the visitor has stored a preference with the theme switch. The example below uses the
 real `theme-default` palette (warm paper/ink/amber):
 
 ```css
@@ -440,6 +440,8 @@ shared base before the chosen theme:
 Sites and authenticated applications are separate styling products. Public sites and Dashboard keep their site-facing CSS/component contracts; Studio and Web Chat compile `@brains/app-ui-react` StyleX controls into static app CSS. They share semantic tokens, not components.
 
 Console climates alias the active theme's `--color-*` values. `instrument` selects `data-theme="dark"`; `paper` selects `data-theme="light"`. The app contract additionally guarantees `--color-bg-card`, `--color-success`, `--color-warning`, `--color-error`, and `--color-on-accent` from `theme-base`. A Brain without a configured site theme receives the neutral fallback owned by `@brains/console-theme`, so core packages do not depend on a separately released public theme.
+
+The two climates must look different, or Studio's climate toggle does nothing. A theme whose site keeps one look in both modes, such as The Fourth, gives `[data-climate="instrument"]` its own dark values. Public pages never carry a climate, so the site is unchanged. The Studio accessibility suite (`scripts/accessibility/studio-themes.test.ts`) fails any theme whose climates resolve to the same background.
 
 `resolveConsoleThemeCSS()` hoists configured theme `@import` rules for Studio and Dashboard. Web Chat removes those imports to preserve its no-third-party-request policy.
 

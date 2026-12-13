@@ -3,14 +3,11 @@ name: Deploy and Configure Brains
 tags:
   - deployment
   - configuration
-  - self-hosting
-  - file sync
+  - instances
+  - file synchronization
 ---
 ## Description
 
-Deploy brains, configure instances, and synchronize local files to make knowledge available in the right environment.
+Deploy brains and configure instances, local file synchronization, and runtime settings for a given environment.
 
 ## Examples
-
-- How do I deploy a brain and configure its instance?
-- How can I synchronize a local folder with my brain?

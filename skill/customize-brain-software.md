@@ -2,15 +2,12 @@
 name: Customize Brain Software
 tags:
   - architecture
-  - customization
-  - software
-  - integration
+  - software customization
+  - knowledge workflows
+  - integrations
 ---
 ## Description
 
-Adapt the brain’s software and architecture to extend its behavior or integrate it with a specific workflow.
+Design and extend brain architecture and software to support customized knowledge workflows and integrations.
 
 ## Examples
-
-- How can I customize a brain for a new workflow?
-- What parts of the brain architecture should I extend to add a feature?

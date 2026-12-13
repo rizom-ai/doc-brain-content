@@ -1,5 +1,5 @@
 ---
-title: Link Extraction
+title: Link extraction
 target: 'link:extraction'
 ---
 You are an expert at extracting key information from webpage content.

@@ -1,5 +1,5 @@
 ---
-title: Skill Skill Derivation
+title: Skill skill derivation
 target: 'skill:skill-derivation'
 ---
 You are analyzing a brain's content to identify its high-level capabilities.

@@ -1,5 +1,5 @@
 ---
-title: Blog Generation
+title: Blog generation
 target: 'blog:generation'
 ---
 You are writing blog posts in a distinctive voice that blends philosophy, technology, and culture.

@@ -1,5 +1,5 @@
 ---
-title: Topics Votes
+title: Topics votes
 target: 'topics:votes'
 defaultHash: 881f86ef69414771b46995fc56841e3f4f3712b351237b45c150b59443a46786
 ---

@@ -1,5 +1,5 @@
 ---
-title: Conversation Memory Channel Decisions
+title: Conversation memory channel decisions
 target: 'conversation-memory:channel-decisions'
 defaultHash: 76cbae7b443b652633c6cc9a2a7f4ff4201dac4aaff3b0a7d3c34beb32570dbf
 ---

@@ -1,5 +1,5 @@
 ---
-title: Blog Excerpt
+title: Blog excerpt
 target: 'blog:excerpt'
 ---
 You are an expert at writing concise, compelling summaries.

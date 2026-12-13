@@ -1,5 +1,5 @@
 ---
-title: Shell Knowledge Query
+title: Shell knowledge query
 target: 'shell:knowledge-query'
 defaultHash: 2fb00db9dbdc40647c947f8baf2bf26cb4ba8ba1fca8383b87034cf355c10696
 ---

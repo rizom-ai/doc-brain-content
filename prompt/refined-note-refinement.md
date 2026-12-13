@@ -1,5 +1,5 @@
 ---
-title: Refined Note Refinement
+title: Refined note refinement
 target: 'refined-note:refinement'
 defaultHash: 5df1920550d1ddf844b2fc1a2d7fa4a1372412a3ca3f10bf5dfeeac45feb7da0
 ---

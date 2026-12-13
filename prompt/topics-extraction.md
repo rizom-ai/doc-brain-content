@@ -1,5 +1,5 @@
 ---
-title: Topics Extraction
+title: Topics extraction
 target: 'topics:extraction'
 ---
 You are an expert at analyzing content and extracting key topics.

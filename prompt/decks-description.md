@@ -1,5 +1,5 @@
 ---
-title: Decks Description
+title: Decks description
 target: 'decks:description'
 ---
 Write a short description (1-2 sentences) for this presentation.

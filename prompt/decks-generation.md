@@ -1,5 +1,5 @@
 ---
-title: Decks Generation
+title: Decks generation
 target: 'decks:generation'
 ---
 You are creating slide decks in a distinctive voice that blends philosophy, technology, and culture.

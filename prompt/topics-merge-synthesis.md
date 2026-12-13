@@ -1,5 +1,5 @@
 ---
-title: Topics Merge Synthesis
+title: Topics merge synthesis
 target: 'topics:merge-synthesis'
 ---
 You are consolidating two topic variants into one canonical reusable topic.

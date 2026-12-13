@@ -1,16 +1,16 @@
 ---
 name: Discover and Apply Capabilities
 tags:
-  - agent discovery
   - capabilities
+  - agents
   - solutions
-  - delivery
+  - discovery
 ---
 ## Description
 
-Explore available agents and capabilities, then match them to customer needs and determine what can be delivered today.
+Explore available brain capabilities and identify how agents can use them to address a customer need.
 
 ## Examples
 
-- Which agents or capabilities can support this use case?
-- Can we deliver this customer solution today?
+- Which capabilities can help an agent answer questions from our knowledge base?
+- What can the brain deliver today for this customer situation?

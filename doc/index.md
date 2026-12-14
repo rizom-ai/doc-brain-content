@@ -1,9 +1,9 @@
 ---
-title: "Documentation"
+title: "Suggested reading order"
 section: "Use a brain"
 order: 0
 slug: "index"
-description: "Start here if you want to install brains, create a local brain, connect it to tools, or deploy it."
+description: "Six starting points, from your first local brain to deployment"
 ---
 
 # brains documentation

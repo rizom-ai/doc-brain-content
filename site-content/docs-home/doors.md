@@ -26,7 +26,7 @@ Someone has set one up for you, or you will.
 
 ##### Text
 
-Open the welcome email from your brain and set up a passkey. Then work wherever suits you: chat, Studio, or your AI tools.
+Open the invitation link you received by email or from the person who runs the brain. Register a passkey, then open Studio to write your first note.
 
 ##### Commands
 
@@ -44,16 +44,21 @@ For yourself, or for the people moving in.
 
 #### First Step
 
+##### Text
+
+With Bun 1.4 or newer, run these commands one at a time. When `brain init` asks, accept OpenAI, enter your API key and choose No for Git sync. You can connect a repository later.
+
 ##### Note
 
-Set `OPENAI_API_KEY` in `.env` first. The brain prints a setup link for your passkey.
+Leave the terminal running. Open the one-time setup link it prints to register your passkey.
 
 ##### Commands
 
 - bun add -g @rizom/brain
 - brain init my-brain --recipe personal
 - cd my-brain
-- brain start
+- bun install
+- bunx brain start
 
 ##### Steps
 

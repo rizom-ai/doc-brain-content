@@ -75,6 +75,7 @@ These are useful once you are extending or contributing to the framework:
 
 ## Status and contributing
 
+- [Product Strategy](https://github.com/rizom-ai/brains/blob/main/docs/product-strategy.md) — who Rizom Brain serves, what the SDK is for and what would change our priorities
 - [Roadmap](https://github.com/rizom-ai/brains/blob/main/docs/roadmap.md) — maintainer roadmap and release priorities
 - [Stability Policy](https://github.com/rizom-ai/brains/blob/main/STABILITY.md) — what is stable during the `0.x` series
 - [Changelog](https://github.com/rizom-ai/brains/blob/main/CHANGELOG.md)

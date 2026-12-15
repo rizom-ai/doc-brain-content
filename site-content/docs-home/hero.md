@@ -1,10 +1,10 @@
 ## Title
 
-A brain is one place for what you know.
+What happens to a file?
 
 ## Lede
 
-It runs on a server you control, and the code is open source.
+Follow a draft, a paper or a link from the moment you save it to the next time you use it.
 
 ## Bring Heading
 
@@ -12,7 +12,7 @@ What you bring
 
 ## Brain Label
 
-Your brain
+Your Brain
 
 ## Shows Up Heading
 
@@ -20,7 +20,7 @@ Where it shows up
 
 ## Hint
 
-Pick anything to follow it through the brain.
+Pick an example to follow it through.
 
 ## Sources
 
@@ -78,38 +78,38 @@ Claude and ChatGPT
 
 ### Brains
 
-Other brains you approve
+Other Brains you approve
 
 ## Captions
 
 ### Draft
 
-A draft comes in once and becomes on-slowness.md. Ask about it in chat, or turn it into a post for your site.
+Export your draft as Markdown and save it as a note. Ask about it in Chat, or turn it into a post for your site.
 
 ### Pdf
 
-The paper's text becomes a note. Ask about it in chat, or from Claude or ChatGPT.
+Upload a paper in Chat and save its text as a note. Then ask which passages support a claim.
 
 ### Link
 
-The link is kept with a summary, so answers can point back to it.
+Save the link with a summary. Later, ask for the original source and open it to check the details.
 
 ### Photo
 
-The photo is kept as an image, ready to use as the cover of a post.
+Keep the photo as an image. If you publish a post about the meeting, you can use it as the cover.
 
 ### Chat
 
-Chat answers from everything the brain keeps, and cites the files it used.
+Ask a question in Chat. Open the sources it cites to check the answer against your notes.
 
 ### Ai
 
-Claude, ChatGPT and other MCP tools reach the same files you do.
+Connect your AI assistant to ask about the files you have permission to read.
 
 ### Brains
 
-Brains you approve can ask yours questions, within the access you grant them.
+Other Brains can ask yours questions within the access you grant them.
 
 ### Site
 
-Posts go out on your site and in the newsletter, with a photo as the cover if you want one.
+If your Brain has publishing enabled, you can turn a draft into a post and include it in your newsletter.

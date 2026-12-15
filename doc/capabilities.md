@@ -10,7 +10,7 @@ description: "What a Brain lets you do today and how far along each part is, gen
 
 What a Brain lets you do today, how far along each part is, and what is planned. Every capability is backed by the packages that provide it, and the catalog is checked against the code on every change, so a status here is never older than the release you are reading. How capabilities combine for a customer situation is on [Solutions](/docs/solutions).
 
-**Last checked:** against `@rizom/brain` 0.2.0-alpha.1026.
+**Last checked:** against `@rizom/brain` 0.2.0-alpha.1028.
 
 | Tag            | Meaning                                                                                                                                        | How to talk about it                                                    |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |

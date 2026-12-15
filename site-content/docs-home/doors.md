@@ -1,14 +1,14 @@
 ## Heading
 
-Where to start
+Where do I start?
 
 ## Lede
 
-Three ways in. Each begins with one concrete step, then the guides and reference behind it.
+A Brain is an AI agent that works with files you control. Give it a note today and ask about it when you need it again.
 
 ## First Step Label
 
-First step
+Rizom Brain handbook
 
 ## Doors
 
@@ -16,17 +16,19 @@ First step
 
 #### Title
 
-Use a brain
+I’m new to Rizom
 
 #### Who
 
-Someone has set one up for you, or you will.
+See what a Brain can do, join one or get your own.
+
+#### Href
+
+/docs/getting-started
+
+#### Links
 
 #### First Step
-
-##### Text
-
-Open the invitation link you received by email or from the person who runs the brain. Register a passkey, then open Studio to write your first note.
 
 ##### Commands
 
@@ -36,29 +38,21 @@ Open the invitation link you received by email or from the person who runs the b
 
 #### Title
 
-Run a brain
+I have a Brain
 
 #### Who
 
-For yourself, or for the people moving in.
+Bring in your work, ask questions and share with others.
+
+#### Href
+
+/guides
+
+#### Links
 
 #### First Step
 
-##### Text
-
-With Bun 1.4 or newer, run these commands one at a time. When `brain init` asks, accept OpenAI, enter your API key and choose No for Git sync. You can connect a repository later.
-
-##### Note
-
-Leave the terminal running. Open the one-time setup link it prints to register your passkey.
-
 ##### Commands
-
-- bun add -g @rizom/brain
-- brain init my-brain --recipe personal
-- cd my-brain
-- bun install
-- bunx brain start
 
 ##### Steps
 
@@ -66,24 +60,20 @@ Leave the terminal running. Open the one-time setup link it prints to register y
 
 #### Title
 
-Extend a brain
+I run or build a Brain
 
 #### Who
 
-Sites, themes and plugins, or the framework itself.
+Install, maintain or extend a Brain for yourself or a team.
+
+#### Href
+
+/run
+
+#### Links
 
 #### First Step
-
-##### Note
-
-Use the smallest layer that solves the problem.
 
 ##### Commands
 
 ##### Steps
-
-- Configure the instance in `brain.yaml`
-- Edit content in `brain-data/`
-- Layer CSS in `src/theme.css`
-- Change site structure in `src/site.tsx`
-- Write a plugin when behavior or data must change

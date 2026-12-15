@@ -22,6 +22,8 @@ Use a brain
 
 Someone has set one up for you, or you will.
 
+#### Links
+
 #### First Step
 
 ##### Text
@@ -41,6 +43,8 @@ Run a brain
 #### Who
 
 For yourself, or for the people moving in.
+
+#### Links
 
 #### First Step
 
@@ -71,6 +75,8 @@ Extend a brain
 #### Who
 
 Sites, themes and plugins, or the framework itself.
+
+#### Links
 
 #### First Step
 

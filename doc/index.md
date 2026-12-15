@@ -1,25 +1,20 @@
 ---
 title: "Suggested reading order"
 section: "Use a brain"
-order: 0
+order: 8
 slug: "index"
-description: "Six starting points, from your first local brain to deployment"
+description: "Where to read next for everyday use, setup or development"
 ---
 
 # brains documentation
 
-Start here if you want to install `brains`, create a local brain, connect it to tools, or deploy it.
+Start with [Getting Started](/docs/getting-started) to join a Brain or try one on your computer. Once you can sign in, pick a path below.
 
 Current release status: `0.2.0` alpha; stable nomination is pending the final authoring, live/eval, and deployment evidence listed in the [roadmap](https://github.com/rizom-ai/brains/blob/main/docs/roadmap.md).
 
-If you are new, read these in order:
-
-1. [Getting Started](/docs/getting-started)
-2. [Feature Overview](/docs/feature-overview)
-3. [Content Management](/docs/content-management)
-4. [Interface Setup](/docs/interface-setup)
-5. [Customization Guide](/docs/customization-guide)
-6. [Deployment Guide](/docs/deployment-guide)
+- **Using a Brain:** [Save a note and ask about it](/docs/getting-started#save-your-first-note), [find your way around Studio](/docs/studio), then [bring in files](/docs/content-management#chat-uploads).
+- **Running a Brain:** [Choose a recipe](/guides/self-hosting#choose-a-recipe), [install locally](/docs/getting-started#prerequisites), then [deploy to a server](/docs/deployment-guide) if others need to reach it.
+- **Developing a Brain:** [Choose what to customize](/docs/customization-guide), then [build a site](/docs/external-site-authoring) or [write a plugin](/docs/external-plugin-authoring).
 
 ## Setup and operation
 
@@ -35,6 +30,9 @@ If you are new, read these in order:
 - [Moving in as a researcher](/guides/researcher) — notes, papers, and saved links
 - [Moving in as a consultant](/guides/consultant) — client work, decks, and a profile
 - [Moving in as a team](/guides/team) — what a team knows, in one place
+- [Writing in Obsidian](/guides/obsidian) — connect a vault
+- [Writing in Neovim](/guides/neovim) — edit and sync files
+- [Building a test](/guides/forms) — questions, scoring and results on your site
 - [Running your own brain](/guides/self-hosting) — your own server, content, and domain
 
 ## Content

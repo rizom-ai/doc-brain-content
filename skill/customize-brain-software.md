@@ -2,12 +2,15 @@
 name: Customize Brain Software
 tags:
   - architecture
-  - software customization
-  - knowledge workflows
+  - customization
+  - entities
   - integrations
 ---
 ## Description
 
-Design and extend brain architecture and software to support customized knowledge workflows and integrations.
+Design and extend brain architecture, entity models, and software integrations to support new workflows and capabilities.
 
 ## Examples
+
+- How can I add a new entity type to a brain?
+- How should I extend the brain architecture for a custom workflow?

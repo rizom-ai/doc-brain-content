@@ -48,7 +48,7 @@ plugins:
 
 Posts move through the Publishing board in Studio like any publishable type: Drafts, Queued, Published, Failed (see [Studio](/docs/studio#publish)). Sites can list them with `social-media:social-post-list` and `social-media:social-post-detail`.
 
-## Newsletter
+## <a name="newsletter"></a>Newsletter
 
 The `newsletter` capability (in the `publishing` bundle) keeps `newsletter` entries and, with a delivery provider, sends them. Choose one provider, Buttondown or Resend.
 

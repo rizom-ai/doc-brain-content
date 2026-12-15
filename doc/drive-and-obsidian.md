@@ -1,7 +1,7 @@
 ---
 title: "The Drive and Obsidian"
 section: "Use a brain"
-order: 24
+order: 3
 slug: "drive-and-obsidian"
 description: "Mount the brain as a network drive and keep an Obsidian vault in step with it"
 ---

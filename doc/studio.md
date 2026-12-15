@@ -1,9 +1,9 @@
 ---
 title: "Studio"
 section: "Use a brain"
-order: 22
+order: 1
 slug: "studio"
-description: "The signed-in workspace for content, publishing, chat, the Inbox and settings, plus guest Ask and the public dashboard"
+description: "Sign in with a passkey, write notes, ask questions in Chat and invite people"
 ---
 
 # Studio

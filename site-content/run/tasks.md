@@ -100,6 +100,26 @@ Connect a chat channel
 
 ###### Label
 
+Help a member sign in
+
+###### Href
+
+/docs/access#help-a-member
+
+##### Links 4
+
+###### Label
+
+When someone leaves the team
+
+###### Href
+
+/docs/access#leaving
+
+##### Links 5
+
+###### Label
+
 Choose who can read imported notes
 
 ###### Href
@@ -153,6 +173,36 @@ Configure Git sync
 ###### Href
 
 /docs/directory-sync-git
+
+##### Links 4
+
+###### Label
+
+Upgrade safely
+
+###### Href
+
+/guides/self-hosting#upgrade-a-local-brain
+
+##### Links 5
+
+###### Label
+
+Review guest access and spending
+
+###### Href
+
+/docs/interface-setup#switching-guest-chat-on
+
+##### Links 6
+
+###### Label
+
+Troubleshoot a problem
+
+###### Href
+
+/docs/troubleshooting
 
 #### First Step
 
@@ -220,7 +270,7 @@ Write a plugin
 
 ###### Href
 
-/docs/external-plugin-authoring
+/docs/package-quickstart
 
 ##### Links 6
 

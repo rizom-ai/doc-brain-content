@@ -1,6 +1,6 @@
 ---
 title: "Agent Discovery"
-section: "Extend a brain"
+section: "Technical reference"
 order: 300
 slug: "agent-discovery"
 description: "How a brain finds capabilities in itself and calls other brains"
@@ -123,7 +123,7 @@ accepts the card only when its endpoint is HTTPS on the same host, so neither a
 call nor a saved contact can be redirected elsewhere. An optional anchor-profile extension
 (`https://rizom.ai/ext/anchor-profile/v1`) carries operator identity.
 
-### The discovered → approved → callable lifecycle
+### <a name="the-discovered--approved--callable-lifecycle"></a>The discovered → approved → callable lifecycle
 
 This is the heart of cross-brain discovery: **discovery never implies access.**
 

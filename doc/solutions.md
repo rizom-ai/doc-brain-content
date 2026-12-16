@@ -1,9 +1,9 @@
 ---
 title: "Solutions"
-section: "Use a brain"
-order: 12
+section: "Product and project"
+order: 325
 slug: "solutions"
-description: "Capabilities combined for a customer situation, and whether each can be delivered today"
+description: "Delivery planning for people evaluating a Brain for their organization"
 ---
 
 # Solutions

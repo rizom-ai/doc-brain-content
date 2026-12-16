@@ -1,6 +1,6 @@
 ---
 title: "Entity Model"
-section: "Extend a brain"
+section: "Technical reference"
 order: 270
 slug: "entity-model"
 description: "How markdown files, frontmatter and schemas fit together"

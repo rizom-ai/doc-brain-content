@@ -1,7 +1,7 @@
 ---
 title: "Seminars"
-section: "Use a brain"
-order: 40
+section: "Work together"
+order: 12
 slug: "seminars"
 description: "Hold a structured discussion between peer brains and publish it"
 ---

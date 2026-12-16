@@ -1,7 +1,7 @@
 ---
 title: "Site Mockup Migration"
 section: "Extend a brain"
-order: 210
+order: 265
 slug: "site-mockup-migration"
 description: "Prototype a site in an AI coding tool, then move it into a brain"
 ---

@@ -9,7 +9,7 @@ summary: Plain files, kept in step with your brain
 
 ## For
 
-You live in Neovim. You want to write notes and posts in plain files, with your own keys, and have your brain hold them without opening a browser.
+Write in plain files with your own keys. Sync through Drive with a Trusted or Admin account.
 
 ## Material
 
@@ -39,7 +39,7 @@ You live in Neovim. You want to write notes and posts in plain files, with your 
 
 ## Install
 
-You need Neovim 0.10 or later, an account on your brain, and the `brain` command, which does the syncing. With [Bun](https://bun.sh) installed:
+You need Neovim 0.10 or later, a Trusted or Admin account with **Account → Drive** available, and the `brain` command, which does the syncing. With [Bun](https://bun.sh) installed:
 
 ```sh
 bun add -g @rizom/brain
@@ -59,7 +59,7 @@ Then add the plugin. With lazy.nvim:
 }
 ```
 
-The folder is where your brain's files will live. Use a new, empty one: whatever is in it goes to your brain on the first sync. Each brain gets a folder of its own; add a line per brain, with a `name` to tell them apart, as in `{ folder = "~/brains/team", address = "team.rizom.ai", name = "team" }`.
+The folder is where your brain's files will live. Use a new, empty one. Eligible files already there go to your Brain on the first sync. **A new note without visibility starts Public.** [Set its audience](/docs/visibility#before-sync) before saving it into this folder. Each brain gets a folder of its own; add a line per brain, with a `name` to tell them apart, as in `{ folder = "~/brains/team", address = "team.rizom.ai", name = "team" }`.
 
 ## Connect
 
@@ -71,7 +71,7 @@ You connect once per folder. You can see the app password, and revoke it, in **A
 
 ## The first sync
 
-Right after connecting, Neovim asks whether to make the first sync, with how many files it will download, send up and replace. Choose **Yes**. Nothing moves before that.
+Right after connecting, Neovim asks whether to make the first sync, with how many files it will download, send up and replace. Review the plan. Choose **Yes** only if every change is expected. Nothing moves before that. Save one harmless test note, then check its text and audience in **Studio → Library → Notes** before adding more.
 
 Your folder now mirrors your brain: notes at the top as `name.md`, every other entry in a folder named after its type, such as `post/brewing.md`, images in `image/`. Files your brain has no place for, and hidden ones such as `.git`, stay in the folder only.
 
@@ -166,7 +166,7 @@ In the brains picker, `<C-g>` starts a brain, `<C-x>` stops it, `<C-y>` syncs it
 
 In a post, a deck or a project, save and run `:Brain publish`. Answer yes once. What you changed goes up first, then your brain publishes it and says where. If the entry is not ready, your brain says why and nothing is published.
 
-Publishing is for an admin of the brain, as it is in chat.
+Publishing requires an admin. [Check the website separately](/docs/troubleshooting#post-not-live).
 
 ## When both sides changed
 

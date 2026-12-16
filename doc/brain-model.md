@@ -1,6 +1,6 @@
 ---
-title: "Brain Models"
-section: "Extend a brain"
+title: "Brain definition and bundles"
+section: "Technical reference"
 order: 290
 slug: "brain-model"
 description: "The canonical brain definition, its capability catalog and bundles"

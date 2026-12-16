@@ -42,7 +42,7 @@ Choose who can read it
 
 ###### Href
 
-/docs/content-management#visibility
+/docs/visibility
 
 ##### Links 3
 
@@ -53,6 +53,16 @@ Join with an invitation
 ###### Href
 
 /docs/getting-started#join-a-brain
+
+##### Links 4
+
+###### Label
+
+Get back into my account
+
+###### Href
+
+/docs/access#lost-passkey
 
 #### First Step
 
@@ -154,11 +164,21 @@ Keep track of open work
 
 ###### Label
 
-Ask about a team decision
+Hand over a decision
 
 ###### Href
 
-/guides/team#ask-the-team-brain
+/docs/handover
+
+##### Links 5
+
+###### Label
+
+Ask another Brain
+
+###### Href
+
+/docs/connect-brains
 
 #### First Step
 
@@ -216,7 +236,7 @@ Connect an AI assistant
 
 ###### Href
 
-/docs/interface-setup#mcp
+/docs/studio#connect-an-assistant
 
 #### First Step
 
@@ -266,6 +286,16 @@ Set up a newsletter
 
 /docs/publishing-integrations#newsletter
 
+##### Links 4
+
+###### Label
+
+Check why a post isn’t live
+
+###### Href
+
+/docs/troubleshooting#post-not-live
+
 #### First Step
 
 ##### Commands
@@ -273,6 +303,64 @@ Set up a newsletter
 ##### Steps
 
 ### Doors 6
+
+#### Title
+
+Get help
+
+#### Who
+
+Keep your original files while you check what happened.
+
+#### Links
+
+##### Links 1
+
+###### Label
+
+Check a wrong answer
+
+###### Href
+
+/docs/troubleshooting#wrong-answer
+
+##### Links 2
+
+###### Label
+
+Resolve conflicting edits
+
+###### Href
+
+/docs/troubleshooting#sync-conflict
+
+##### Links 3
+
+###### Label
+
+Correct a note’s audience
+
+###### Href
+
+/docs/visibility#wrong-audience
+
+##### Links 4
+
+###### Label
+
+Find a missing control
+
+###### Href
+
+/docs/troubleshooting#missing-controls
+
+#### First Step
+
+##### Commands
+
+##### Steps
+
+### Doors 7
 
 #### Title
 

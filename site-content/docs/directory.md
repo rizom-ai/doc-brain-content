@@ -6,7 +6,7 @@ Reference
 
 ### Label
 
-Find a doc or guide
+Find a doc, guide or section
 
 ### Clear
 
@@ -14,7 +14,7 @@ Clear
 
 ### Empty
 
-No matching titles or descriptions. Try another term.
+No matches. Try a shorter phrase or clear the search to browse.
 
 ## Start Label
 

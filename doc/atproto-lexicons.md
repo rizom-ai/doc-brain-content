@@ -1,7 +1,7 @@
 ---
 title: "ATProto Lexicons"
-section: "Extend a brain"
-order: 310
+section: "Technical reference"
+order: 308
 slug: "atproto-lexicons"
 description: "The AT Protocol lexicons published under ai.rizom.brain"
 ---

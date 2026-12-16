@@ -1,7 +1,7 @@
 ---
 title: "Package Quickstart"
 section: "Extend a brain"
-order: 245
+order: 205
 slug: "package-quickstart"
 description: "Write, test and compose one package with the two-stage definition"
 ---

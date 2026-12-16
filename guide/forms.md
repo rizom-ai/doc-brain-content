@@ -9,7 +9,7 @@ summary: Your questions, your scoring, your results
 
 ## For
 
-You have a test, quiz or questionnaire of your own, with a way of scoring it. You want it on your site, scored by your method, with a result for every visitor and their answers kept in your brain.
+Score a questionnaire on your website. You need the quiz add-on and permission to edit forms.
 
 ## Material
 
@@ -44,6 +44,8 @@ You have a test, quiz or questionnaire of your own, with a way of scoring it. Yo
 - **How:** Kept by the brain from the first visitor on
 
 ## How a form works
+
+You need a Brain with a website, the quiz add-on and permission to edit forms. Before collecting personal information, decide who needs it and tell participants that **Brain admins can read their responses**. Test with fictional answers first.
 
 A form is one entry in your brain. It holds the page a visitor sees, the questions, how the answers are scored, and what happens when they send it. Your site serves it at its own address, such as `/brand-test`, and every time someone takes it, the brain scores their answers, shows their result on the thanks page, and keeps what they answered as a **quiz result**. The brain does the scoring by your rules. The AI does not score.
 
@@ -124,9 +126,13 @@ Exact steps: [Studio](/docs/studio#library).
 
 Every test taken is a quiz result in **Library**, listed under its form, with the questions and answers as the visitor saw them and the results as shown. Changing the form later does not change results already kept. A result whose visitor left an email is also a to-do in **Inbox → Quiz results**, until you mark it **Done**.
 
-Results are private to you: they are never on the site and never searched by the brain's chat.
+Saved quiz results are **Restricted**: all Brain admins can read them, not just the form author. They are not listed on the public site or searched by the Brain's chat. The participant still sees their own result and may receive a report if configured.
 
 Exact steps: [Studio](/docs/studio#the-inbox).
+
+## Check the live form
+
+Review the introduction, scoring and result using **Try it**. Ask an admin to check the [site preview and publication](/docs/studio#publish). Open the live form address signed out and verify the questions and privacy explanation. Don't submit real participant details as a test.
 
 ## A week later
 

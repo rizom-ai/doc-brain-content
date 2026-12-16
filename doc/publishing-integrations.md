@@ -1,7 +1,7 @@
 ---
 title: "Publishing Integrations and Site Add-ons"
-section: "Run a brain"
-order: 145
+section: "Publish"
+order: 15
 slug: "publishing-integrations"
 description: "LinkedIn, newsletters, AT Protocol, analytics and stock photos, plus contact forms, quizzes and other forms"
 ---

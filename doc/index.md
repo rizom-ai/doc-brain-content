@@ -1,9 +1,9 @@
 ---
-title: "Suggested reading order"
-section: "Use a brain"
-order: 8
+title: "Handbook and repository map"
+section: "Product and project"
+order: 330
 slug: "index"
-description: "Where to read next for everyday use, setup or development"
+description: "Documentation, release notes, known issues, security and contributing"
 ---
 
 # brains documentation
@@ -14,7 +14,8 @@ Current release status: `0.2.0` alpha; stable nomination is pending the final au
 
 - **Using a Brain:** [Save a note and ask about it](/docs/getting-started#save-your-first-note), [find your way around Studio](/docs/studio), then [bring in files](/docs/content-management#chat-uploads).
 - **Running a Brain:** [Choose a recipe](/guides/self-hosting#choose-a-recipe), [install locally](/docs/getting-started#prerequisites), then [deploy to a server](/docs/deployment-guide) if others need to reach it.
-- **Developing a Brain:** [Choose what to customize](/docs/customization-guide), then [build a site](/docs/external-site-authoring) or [write a plugin](/docs/external-plugin-authoring).
+- **Developing a Brain:** [Choose what to customize](/docs/customization-guide), then [build a site](/docs/external-site-authoring) or [try a working plugin](/docs/package-quickstart).
+- **Need help?** [Recover access](/docs/access), [check visibility](/docs/visibility) or [troubleshoot an answer, file or post](/docs/troubleshooting).
 
 ## Setup and operation
 
@@ -29,7 +30,7 @@ Current release status: `0.2.0` alpha; stable nomination is pending the final au
 - [Moving in as a writer](/guides/writer) — years of essays and drafts
 - [Moving in as a researcher](/guides/researcher) — notes, papers, and saved links
 - [Moving in as a consultant](/guides/consultant) — client work, decks, and a profile
-- [Moving in as a team](/guides/team) — what a team knows, in one place
+- [Moving in as a team](/guides/team) — [hand over a decision](/docs/handover) or [ask another Brain](/docs/connect-brains)
 - [Writing in Obsidian](/guides/obsidian) — connect a vault
 - [Writing in Neovim](/guides/neovim) — edit and sync files
 - [Building a test](/guides/forms) — questions, scoring and results on your site
@@ -67,7 +68,7 @@ Current release status: `0.2.0` alpha; stable nomination is pending the final au
 These are useful once you are extending or contributing to the framework:
 
 - [Architecture Overview](/docs/architecture-overview)
-- [Brain Model](/docs/brain-model)
+- [Brain definition and bundles](/docs/brain-model)
 - [Agent Discovery](/docs/agent-discovery) — how a brain finds capabilities in itself and calls other brains
 - [ATProto Lexicons](/docs/atproto-lexicons) — the AT Protocol lexicons published under `ai.rizom.brain`
 
@@ -85,6 +86,4 @@ Maintainer planning notes, prototypes, and design mockups still live under `docs
 
 ### Console design references
 
-- [Studio chrome mockup](https://github.com/rizom-ai/brains/blob/main/docs/studio-chrome-mockups.html) — current single-shell authenticated Studio and anonymous Dashboard direction
-- [Console unification mockups](https://github.com/rizom-ai/brains/blob/main/docs/console-unification-mockups.html) — historical desktop reference for the retired cross-product strip
-- [Responsive console mockups](https://github.com/rizom-ai/brains/blob/main/docs/console-responsive-mockups.html) — historical desktop, tablet, and phone compositions before Studio consolidation
+For the current interface, use the [Studio guide](/docs/studio). Historical mockups are not instructions for the running product.

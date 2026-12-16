@@ -39,7 +39,7 @@ Write in plain files with your own keys. Sync through Drive with a Trusted or Ad
 
 ## Install
 
-You need Neovim 0.10 or later, a Trusted or Admin account with **Account → Drive** available, and the `brain` command, which does the syncing. With [Bun](https://bun.sh) installed:
+You need Neovim 0.10 or later, a Trusted or Admin account with **Account → Connected accounts → Drive** available, and the `brain` command, which does the syncing. With [Bun](https://bun.sh) installed:
 
 ```sh
 bun add -g @rizom/brain
@@ -65,9 +65,9 @@ The folder is where your brain's files will live. Use a new, empty one. Eligible
 
 Open any file in the folder, for example `:e ~/brains/mine/start.md`, and run `:Brain connect`.
 
-Your brain opens in the browser on **Account → Drive**. Its Connect card shows a code and a port, and Neovim shows the same two. Connect only if both match. `brain vault` then gets an app password of its own and keeps it, readable by you only.
+Your brain opens in the browser on **Account → Connected accounts → Drive**. Its Connect card shows a code and a port, and Neovim shows the same two. Connect only if both match. `brain vault` then gets an app password of its own and keeps it, readable by you only.
 
-You connect once per folder. You can see the app password, and revoke it, in **Account → Drive**.
+You connect once per folder. You can see the app password, and revoke it, in **Account → Connected accounts → Drive**.
 
 ## The first sync
 

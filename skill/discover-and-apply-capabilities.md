@@ -1,16 +1,13 @@
 ---
 name: Discover and Apply Capabilities
 tags:
+  - agent discovery
   - capabilities
-  - agents
-  - collaboration
   - solutions
+  - readiness
 ---
 ## Description
 
-Identify available agents and capabilities, then coordinate them to address customer needs and collaborative tasks.
+Find available agents and capabilities, assess their readiness, and apply them to customer situations.
 
 ## Examples
-
-- Which agents and capabilities can help with this customer situation?
-- How can multiple Brains collaborate on this task?

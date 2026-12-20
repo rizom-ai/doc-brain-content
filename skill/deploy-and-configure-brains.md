@@ -4,10 +4,10 @@ tags:
   - deployment
   - configuration
   - access control
-  - file sync
+  - file synchronization
 ---
 ## Description
 
-Deploy and configure brain instances, access controls, and local file synchronization for organizational use.
+Deploy and configure brain instances, manage access, and synchronize local files so people can use knowledge in the right environment.
 
 ## Examples

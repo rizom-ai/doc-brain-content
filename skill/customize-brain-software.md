@@ -1,13 +1,14 @@
 ---
 name: Customize Brain Software
 tags:
-  - brain design
+  - brain architecture
   - entity modeling
   - interfaces
   - software customization
+  - protocols
 ---
 ## Description
 
-Design brain architectures, model entities, and customize software interfaces to make knowledge durable and usable.
+Design brain architectures, model entities, and customize interfaces and protocols to make organizational knowledge durable and usable.
 
 ## Examples

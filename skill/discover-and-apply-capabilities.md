@@ -1,13 +1,13 @@
 ---
 name: Discover and Apply Capabilities
 tags:
-  - agent discovery
   - capabilities
   - solutions
-  - readiness
+  - feature availability
+  - customer needs
 ---
 ## Description
 
-Find available agents and capabilities, assess their readiness, and apply them to customer situations.
+Assess available capabilities and combine them into practical solutions for customer needs, distinguishing what is available, in pilot, or planned.
 
 ## Examples

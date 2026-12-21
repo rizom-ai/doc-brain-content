@@ -3,11 +3,15 @@ name: Discover and Apply Capabilities
 tags:
   - capabilities
   - solutions
-  - collaboration
-  - workflows
+  - availability
+  - planning
 ---
 ## Description
 
-Assess available capabilities and combine them into solutions for customer situations and multi-agent workflows.
+Check which capabilities are available, in pilot, or planned, then identify how they can be combined to address a customer situation.
 
 ## Examples
+
+- Is this capability available today or still in pilot?
+- Which capabilities could address this customer situation?
+- How can I hand over a decision?

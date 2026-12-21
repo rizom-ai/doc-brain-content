@@ -2,16 +2,15 @@
 name: Customize Brain Software
 tags:
   - architecture
-  - entities
-  - interfaces
-  - protocols
+  - entity modeling
+  - schemas
+  - customization
 ---
 ## Description
 
-Design and extend brain architecture, entity models, interfaces, and protocol schemas to support durable, interoperable knowledge workflows.
+Design brain architectures, entity models, and protocol schemas, then tailor software to make knowledge durable and usable.
 
 ## Examples
 
 - How should I model project knowledge as entities?
-- How can I customize a Brain interface for our workflow?
-- How do I govern changes to a protocol schema?
+- How can I customize a Brain for our workflow?

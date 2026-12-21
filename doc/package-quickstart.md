@@ -12,7 +12,7 @@ This walks through one package from an empty directory to a brain that runs it: 
 
 ## Try a working service first
 
-With Bun 1.4+ and the [Brain CLI](/docs/cli-reference) installed, run:
+With Bun 1.5.0 or later and the [Brain CLI](/docs/cli-reference) installed, run:
 
 ```bash
 brain package create service @example/memos

@@ -1,10 +1,9 @@
 ---
 name: Customize Brain Software
 tags:
-  - brain architecture
+  - architecture
   - entity modeling
   - interfaces
-  - software customization
   - protocols
 ---
 ## Description

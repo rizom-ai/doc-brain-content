@@ -2,8 +2,8 @@
 name: Discover and Apply Capabilities
 tags:
   - capabilities
-  - agent discovery
   - solutions
+  - agent discovery
   - availability
 ---
 ## Description

@@ -44,6 +44,7 @@ Current release status: `0.2.0` alpha; stable nomination is pending the final au
 - [Directory Sync Git Overview](/docs/directory-sync-git) — git-style lifecycle and conflict policy for synced content directories
 - [Entity Types Reference](/docs/entity-types-reference) — built-in content types and their fields
 - [Entity Model](/docs/entity-model) — how markdown files, frontmatter, and schemas fit together
+- [Calendar](/docs/calendar) — keep events, follow other calendars and connect Google Calendar
 - [Seminars](/docs/seminars) — hold a structured discussion between peer brains and publish it
 
 ## Connecting clients and services

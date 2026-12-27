@@ -42,4 +42,4 @@ Ask your colleague to open Chat **in their own account** and ask: “Would a che
 
 The answer should be no: a person needs to respond on Saturday. Have your colleague open the cited note and name the next step without help. If the reason is missing, [check the source](/docs/troubleshooting#wrong-answer) and revise the note. A good answer in your account doesn't establish access in theirs.
 
-Agree who will check the policy next and, if available, [put that task on the Board](/guides/team#keep-track-of-the-work). If someone is leaving, [review their access](/docs/access#leaving) separately. A handover does not revoke a login.
+Agree who will check the policy next and, if available, [add that as a task](/guides/team#keep-track-of-the-work). If someone is leaving, [review their access](/docs/access#leaving) separately. A handover does not revoke a login.

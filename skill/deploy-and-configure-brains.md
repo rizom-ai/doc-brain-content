@@ -3,14 +3,11 @@ name: Deploy and Configure Brains
 tags:
   - deployment
   - configuration
+  - access control
   - file sync
-  - integrations
 ---
 ## Description
 
-Deploy Brain instances and configure their settings, local file synchronization, and publishing integrations.
+Deploy brain instances, configure their settings and access controls, and synchronize local files into usable knowledge sources.
 
 ## Examples
-
-- How do I deploy and configure a Brain instance?
-- How can I sync local files with a Brain?

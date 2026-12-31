@@ -3,11 +3,11 @@ name: Deploy and Configure Brains
 tags:
   - deployment
   - configuration
-  - access control
+  - interfaces
   - file sync
 ---
 ## Description
 
-Deploy brain instances, configure their settings and access controls, and synchronize local files into usable knowledge sources.
+Deploy and configure brain instances, interfaces, and local file synchronization to support reliable use in an organization.
 
 ## Examples

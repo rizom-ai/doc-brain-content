@@ -3,11 +3,11 @@ name: Discover and Apply Capabilities
 tags:
   - capabilities
   - solutions
-  - feature availability
   - customer needs
+  - delivery
 ---
 ## Description
 
-Identify available Brain capabilities and combine them into solutions for a customer situation.
+Assess available capabilities and combine them into practical solutions for customer situations.
 
 ## Examples

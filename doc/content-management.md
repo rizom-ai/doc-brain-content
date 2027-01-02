@@ -141,7 +141,7 @@ Every operation leaves the fields the brain owns as stored: the fields a schema 
 
 Use the `content` operation only for intentional whole-document replacement; text without frontmatter replaces the body and keeps the stored frontmatter. Use the `source` operation to replace content with text the user supplied in a conversation message, selected by exact boundaries. Flat `fields`, `edits`, or `content` arguments, unknown arguments, and mixed operations are rejected. Source-derived metadata is refreshed when its source changes, including a note title derived from an edited heading.
 
-The initial call proposes changes without writing them. Approve through the confirmation flow; stale or altered approvals are rejected. Basic MCP clients continue to use agent-backed `chat` and `confirm`, not direct mutation tools.
+The initial call proposes changes without writing them. The question itself says who will read the entry: for a new one, when a change of the visibility or groups is part of it, and whenever that is everyone. Approve through the confirmation flow; stale or altered approvals are rejected. Basic MCP clients continue to use agent-backed `chat` and `confirm`, not direct mutation tools.
 
 ### Create from your own text
 

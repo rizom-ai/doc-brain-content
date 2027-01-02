@@ -16,7 +16,7 @@ A post can be published **in the Brain** while the website still shows an older 
 
 1. **Check the entry.** Open it from **Posts**. Save edits. A post needs an author and excerpt before publication. Only publish if the material is meant to be Public. Check the status, not just the audience.
 2. **Check the destination.** A scheduled or queued post isn't necessarily published. On the **Publishing** page, check its time, destination and any failure. For immediate publication in the Brain, an authorized admin can choose **Publish now → This Brain** and review the confirmation. Don't repeat this if already published.
-3. **Check the site.** On a saved, published post, choose **Open Site** if available, or open the **Website** page. This opens the page; it does not publish. No such page? Ask the operator whether this Brain has a website and whether your role can open it.
+3. **Check the site.** On a saved, published post, choose **See the website** if available, or open the **Website** page. This opens the page; it does not publish. No such page? Ask the operator whether this Brain has a website and whether your role can open it.
 4. **Review before going live.** If preview is available, choose **Build preview**, check the result under **Latest builds** and open the preview. A preview can include drafts. Confirm the site has a route for the post and check the intended URL.
 5. **Check production.** If the live site needs updating, an admin chooses **Bring the site up to date** and confirms. This updates the site, not just one post. Wait for a successful production build, then open the live URL signed out. Verify the title and a distinctive sentence.
 

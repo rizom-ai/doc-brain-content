@@ -99,7 +99,7 @@ Shift+Enter starts a new line. If looking something up fails, asking and keeping
 
 Studio opens on the start page. Under the box are two parts:
 
-- **Waiting for you** lists what waits, each with what to do about it: open Inbox items, late or blocked tasks, suggested comments, invitations to pass on, writing that could not go out, and what people said to you in rooms. **Done** puts a message away, and **Take that back** returns it. See [For you](#for-you).
+- **Waiting for you** lists what waits. Choose a line to go to where you deal with it: open Inbox items, late or blocked tasks, suggested comments, invitations to pass on, writing that could not go out, and what people said to you in rooms. **Done** puts a message away, and **Take that back** returns it. See [For you](#for-you).
 - **Where you were** lists what is not saved yet in this browser, your recent drafts and your recent conversations, newest first.
 
 When something the brain tried did not work, a line under it says so and leads to **Activity**.
@@ -108,6 +108,7 @@ When something the brain tried did not work, a line under it says so and leads t
 
 Every list has a sentence as its title, such as “Tasks for everyone in every project” or “Posts that anyone can read, last changed first”. The underlined words are its filters. Choose a word to see what else it can be; a word with many choices can be searched.
 
+- Every page opens alike: its title, a sentence that says how many there are or how it stands, then what you can do, the main button first. **New task**, **New note** and the like are that button.
 - **Narrow it** has the other words a list takes, such as what it is about or its order.
 - The words are in the address, so a link or a bookmark opens the same list, and Back returns to what you saw before.
 - **Keep this list** puts the list with its words at the top of the box. Choose **Kept** to let it go.
@@ -164,7 +165,7 @@ Notes listed as applications on an opportunity are **Frozen** while any linked o
 
 Every type you write has its own list, such as **Notes** or **Posts**. Its title says who can read the entries and in what order, and more where the type says more about itself. Choose a folder or a project under **Narrow it**, or search by title and content.
 
-**New note**, or whatever the type is called, stands under the list, and the box finds it too. Where a type keeps something under headings, such as a guide, a playbook or a case study, the writing opens with those headings. A type has no **New** when its form cannot make an entry: the brain makes it itself, such as a captured link, or another page does, such as **Tasks**.
+**New note**, or whatever the type is called, is the main button above the list, and the box finds it too. Where a type keeps something under headings, such as a guide, a playbook or a case study, the writing opens with those headings. A type has no **New** when its form cannot make an entry: the brain makes it itself, such as a captured link, or another page does, such as **Tasks**.
 
 - Tasks and opportunities have no second list: [their pages](#work) are their lists.
 - A series or topic shows how many members you can read. Open it to see the most recently updated entries first.
@@ -221,7 +222,7 @@ Edit the new post directly, or ask for changes in the box. **More → Open sourc
 
 What could not go out, and what may have gone out, is on the start page too. Open a row by its title. Only public entries can be published. Making an entry public makes it readable by everyone: don’t do it just to clear a warning. **Add to queue** allows publication by itself, potentially at once. Don’t queue first if you need a specific time: **Schedule…** takes a date and time in your own time zone.
 
-On an open entry, publishing is its main button, and the other steps are under **More**. **Publish now** asks for confirmation. **This Brain** marks the entry published here. That doesn’t publish the website. If the brain has a site, choose **Open Site** on the published post to check what’s live. Other destinations use their registered provider. If confirmation fails, choose **Look again** to load the latest saved version without repeating the publication. Check its content and publication status before deciding whether to publish. If you have unsaved changes, close the dialog and resolve them first. The editor won’t publish, queue or retry a version you haven’t seen.
+On an open entry, publishing is its main button, and the other steps are under **More**. **Publish now** asks for confirmation. **This Brain** marks the entry published here. That doesn’t publish the website. If the brain has a site, choose **See the website** on the published post to check what’s live. Other destinations use their registered provider. If confirmation fails, choose **Look again** to load the latest saved version without repeating the publication. Check its content and publication status before deciding whether to publish. If you have unsaved changes, close the dialog and resolve them first. The editor won’t publish, queue or retry a version you haven’t seen.
 
 A new entry of a publishable type starts as a draft. Studio asks only for what the entry needs to exist (for a post, its title and body); fields needed to publish are left empty until you fill them. A type can name the fields it needs before it publishes. Posts need an excerpt and an author, and the pipeline refuses to queue or publish a post without them, saying what to add ("Add excerpt and author before publishing."). Where a type is published through the pipeline, its status changes by these steps and not by hand.
 
@@ -247,6 +248,7 @@ Open a conversation and it has the page to itself. At the top are the way back t
 - Drop files on the composer or paste an image into **Message**. Uploaded files stay attached to the draft until you send or remove them. MP4 results have playback controls. **Dictate message** uses browser speech recognition where available. The browser may send audio to its speech service. Choose **Start listening**, then review the transcript and choose **Add to draft**. This does not send the message.
 - A new conversation offers up to four ways to start, drawn from what the brain has: its inbox, its publishing, its posts and notes. Choosing one fills the composer; nothing is sent until you send it.
 - Use **@** to reference a saved entry. **Reply context** distinguishes references and files you supplied from sources cited in the answer. Preview a local entry to see its current text, which may have changed since the reply. A source from another brain opens on that brain.
+- A picture in an answer that is on another website shows as a button with the name of that site. It loads when you choose it: asking for a picture tells that site who reads the answer, and the address can hold text. Pictures this brain has show at once.
 - From a reply’s **•••** menu, choose **Save as note** or, where available, **Create draft**. Enter a title and choose who can read the copy. Only the reply’s Markdown is copied. Attachments, other messages and your unsent text stay in Chat. Creating a post draft does not queue or publish it.
 - Open a message’s **•••** menu to bookmark it, copy text, edit a question, regenerate an answer or branch at that message. A branch copies text, not attachments or pending approvals.
 - In **More → Conversation**, review the opening question and latest reply, find words in the messages in view or jump to a bookmark. The list shows conversations with a bookmark when you choose that in its title.

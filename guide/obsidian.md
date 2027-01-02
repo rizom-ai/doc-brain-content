@@ -57,15 +57,15 @@ Folders of your own, canvases, and PDFs outside `document/` stay in the vault. N
 
 ## Install the plugin
 
-You need a Trusted or Admin account, **Account → Apps & devices → Drive** enabled and a Brain at version 0.2.0-alpha.769 or later. Check that you're in the **new vault**. In **Settings → Community plugins**, enable community plugins if prompted, choose **Browse**, search for **Rizom Brain**, then **Install** and **Enable**.
+You need a Trusted or Admin account, **You → As a drive on your computer** enabled and a Brain at version 0.2.0-alpha.769 or later. Check that you're in the **new vault**. In **Settings → Community plugins**, enable community plugins if prompted, choose **Browse**, search for **Rizom Brain**, then **Install** and **Enable**.
 
 ## Connect
 
 1. Open **Settings → Rizom Brain** and enter your brain's address in **Brain address**, for example `yourname.rizom.ai`.
-2. Choose **Connect**. Your brain opens in the browser on **Account → Apps & devices → Drive**. Sign in if it asks.
+2. Choose **Connect**. Your brain opens in the browser on **You → As a drive on your computer**. Sign in if it asks.
 3. Choose **Connect Obsidian** on that page and confirm. Back in Obsidian, a notice says **Connected to your brain.**
 
-The vault now has an app password of its own, kept in Obsidian's secret storage on this device. You can see it, and revoke it if you lose the device, in your brain under **Account → Apps & devices → Drive**.
+The vault now has an app password of its own, kept in Obsidian's secret storage on this device. You can see it, and revoke it if you lose the device, in your brain under **You → As a drive on your computer**.
 
 If **Connect Obsidian** is missing, check the address, account and Drive access first. Ask the operator to verify the running version. **Check the connection** in the plugin's settings tells you what it sees.
 
@@ -81,7 +81,7 @@ Before anything moves, a window titled **Start syncing with your brain** lists w
 
 Read it, then choose **Start syncing**. **Not now** leaves everything as it was.
 
-When the status bar says **Brain: synced**, open the test note in **Studio → Library → Notes**. Check the full text and audience before bringing in more.
+When the status bar says **Brain: synced**, open the test note in **Notes** in Studio. Check the full text and audience before bringing in more.
 
 ## Write
 

@@ -25,7 +25,7 @@ Operators can [change bundles](/docs/brain-yaml-reference#bundles) later. A serv
 
 ## Durable knowledge
 
-A note keeps your text. A link points to the original page. A post has a publication status and can appear on a website. Start with the smallest entry that does the job. In [Studio](/docs/studio), open Library to check what was saved. In Chat, ask a question and compare the answer with its source.
+A note keeps your text. A link points to the original page. A post has a publication status and can appear on a website. Start with the smallest entry that does the job. In [Studio](/docs/studio), open the list of its type to check what was saved. In Chat, ask a question and compare the answer with its source.
 
 ## Core
 
@@ -37,7 +37,7 @@ Keeping a PDF and making its text searchable are different tasks. [Compare a quo
 
 ## Web and chat surfaces
 
-Use [Studio](/docs/studio) in a browser or edit a synced folder with [Obsidian](/guides/obsidian) or [Neovim](/guides/neovim). To use an existing assistant, start in [Account → Apps & devices → AI tools](/docs/studio#connect-an-assistant). For a shared channel, ask the operator about [Slack, Discord or Matrix](/docs/interface-setup#multi-platform-chat).
+Use [Studio](/docs/studio) in a browser or edit a synced folder with [Obsidian](/guides/obsidian) or [Neovim](/guides/neovim). To use an existing assistant, start in [You → AI tools](/docs/studio#connect-an-assistant). For a shared channel, ask the operator about [Slack, Discord or Matrix](/docs/interface-setup#multi-platform-chat).
 
 ### Public Ask
 

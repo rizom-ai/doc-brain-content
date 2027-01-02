@@ -14,18 +14,18 @@ Each integration is off until it is selected and given its credentials. Some are
 
 ## At a glance
 
-| Integration     | Capability        | Selected by                 | Credentials                                                  | Results show up in                                                     |
-| --------------- | ----------------- | --------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------- |
-| Social posting  | `social-media`    | `publishing` bundle         | LinkedIn token or connection; Bluesky `ATPROTO_APP_PASSWORD` | Studio → Publishing → Queue; LinkedIn, Bluesky                         |
-| Newsletter      | `newsletter`      | `publishing` bundle         | Buttondown or Resend keys                                    | Studio → Publishing → Queue; site footer signup                        |
-| AT Protocol     | `atproto`         | `federation` bundle         | `ATPROTO_APP_PASSWORD`                                       | The brain's PDS repo                                                   |
-| Site analytics  | `analytics`       | `site` bundle               | `CLOUDFLARE_*`                                               | Studio → Publishing → Traffic; `system_analytics`                      |
-| Stock photos    | `stock-photo`     | `publishing` bundle         | `UNSPLASH_ACCESS_KEY`                                        | Image entries; cover images                                            |
-| LinkedIn import | `linkedin-import` | `add:`                      | A LinkedIn app, or the managed broker                        | Studio → Settings → Connections → LinkedIn profile; the Anchor profile |
-| OAuth broker    | `oauth-broker`    | `add:` (central brain only) | The provider app's client id and secret                      | Nothing visible; it serves other brains                                |
-| Contact form    | `contact`         | `add:`                      | None (alerts use `notifications`)                            | `/contact`; Studio Inbox; owner email                                  |
-| Quizzes         | `quiz`            | `add:`                      | None                                                         | Your quiz pages; Studio Library and Inbox                              |
-| Forms           | `form`            | `site` bundle               | None                                                         | The form's page; its target's records                                  |
+| Integration     | Capability        | Selected by                 | Credentials                                                  | Results show up in                            |
+| --------------- | ----------------- | --------------------------- | ------------------------------------------------------------ | --------------------------------------------- |
+| Social posting  | `social-media`    | `publishing` bundle         | LinkedIn token or connection; Bluesky `ATPROTO_APP_PASSWORD` | Studio → Publishing; LinkedIn, Bluesky        |
+| Newsletter      | `newsletter`      | `publishing` bundle         | Buttondown or Resend keys                                    | Studio → Publishing; site footer signup       |
+| AT Protocol     | `atproto`         | `federation` bundle         | `ATPROTO_APP_PASSWORD`                                       | The brain's PDS repo                          |
+| Site analytics  | `analytics`       | `site` bundle               | `CLOUDFLARE_*`                                               | Studio → Visitors; `system_analytics`         |
+| Stock photos    | `stock-photo`     | `publishing` bundle         | `UNSPLASH_ACCESS_KEY`                                        | Image entries; cover images                   |
+| LinkedIn import | `linkedin-import` | `add:`                      | A LinkedIn app, or the managed broker                        | Studio → LinkedIn profile; the Anchor profile |
+| OAuth broker    | `oauth-broker`    | `add:` (central brain only) | The provider app's client id and secret                      | Nothing visible; it serves other brains       |
+| Contact form    | `contact`         | `add:`                      | None (alerts use `notifications`)                            | `/contact`; Studio Inbox; owner email         |
+| Quizzes         | `quiz`            | `add:`                      | None                                                         | Your quiz pages; Studio lists and Inbox       |
+| Forms           | `form`            | `site` bundle               | None                                                         | The form's page; its target's records         |
 
 ## Social posting: LinkedIn and Bluesky
 
@@ -46,22 +46,22 @@ plugins:
 ```
 
 - Each post names its `platform`; it publishes only once `platforms` has that platform's section. A post for a platform without one fails its publish with where to add it.
-- To publish with a connection instead of a token, add `linkedin-publishing` and leave the `linkedin` section empty. The Anchor enters the brain's LinkedIn app in **Studio → Settings → Connections → LinkedIn posting**; **Save and connect LinkedIn** goes straight to LinkedIn's approval. Another Admin can save the app too, and the Anchor then connects under **Settings → Connections → LinkedIn**, where they also reconnect when the 60 days are over. With a page number, posts go out on that page; its app needs the Community Management API. The app and the token are kept encrypted on the brain, which needs `BRAIN_ENCRYPTION_KEY`.
+- To publish with a connection instead of a token, add `linkedin-publishing` and leave the `linkedin` section empty. The Anchor enters the brain's LinkedIn app in Studio under **Connections → LinkedIn posting**; **Save and connect LinkedIn** goes straight to LinkedIn's approval. Another Admin can save the app too, and the Anchor then connects on the **LinkedIn** page, where they also renew access when the 60 days are over. With a page number, posts go out on that page; its app needs the Community Management API. The app and the token are kept encrypted on the brain, which needs `BRAIN_ENCRYPTION_KEY`.
 - Without `accessToken`, LinkedIn posts publish with the Anchor's LinkedIn publishing connection; without either, they are kept and can be drafted, but not published.
 - Bluesky posts are text of up to 300 characters, sent as the `identifier` account (a handle or DID) with an app password. Links are clickable, and the first gets a card with the linked page's title and description; a post with `coverImageId` shows the image instead. A post with `videoId` goes out with the video in place of the card, its links still clickable: the brain uploads it through Bluesky's video service (`video.bsky.app`) as the account, waits up to five minutes for it to be processed, and embeds it with the post's title as alt text and the video's frame size. Bluesky takes videos of up to 300 MB and 10 minutes, and a video over either fails the publish before anything is sent. The account needs a verified email to post video, and Bluesky limits how many videos it posts a day. Bluesky posts carry no documents. `pdsEndpoint` defaults to `https://bsky.social`. A published post records its `at://` URI as `platformPostId`.
 - `autoGenerateOnBlogPublish` writes a draft for the first configured platform (LinkedIn before Bluesky) for each blog post when it is queued. The `publishing` bundle turns it on; it defaults to `false` otherwise.
 - The `publishing` bundle also schedules social-post generation daily, skipped while a social-post draft is waiting. A scheduled post shares a recent published blog post no social post was written from yet.
 - Ask the brain to write a post from text, from a blog post or deck, or from a prompt (`system_generate` with `social-post`).
 
-Posts move through the Publishing board in Studio like any publishable type: Drafts, Queued, Published, Failed, and May have gone out when the platform never answered (see [Studio](/docs/studio#publish)). Before you send such a post again, the brain asks Bluesky whether it has it. LinkedIn cannot be asked: check the profile or page yourself. Sites can list them with `social-media:social-post-list` and `social-media:social-post-detail`.
+Posts move through the **Publishing** page in Studio like any publishable type: a draft, in the queue, scheduled, published, could not go out, and may have gone out when the platform never answered (see [Studio](/docs/studio#publish)). Before you send such a post again, the brain asks Bluesky whether it has it. LinkedIn cannot be asked: check the profile or page yourself. Sites can list them with `social-media:social-post-list` and `social-media:social-post-detail`.
 
 ## <a name="newsletter"></a>Newsletter
 
 The `newsletter` capability (in the `publishing` bundle) keeps `newsletter` entries and, with a delivery provider, sends them. Choose one provider, Buttondown or Resend.
 
-With `plugins.newsletter.ownerDelivery: true` and no deployment provider, admins configure **Studio → Settings → Connections → Add connection → Newsletter**. Supply a Buttondown key (double opt-in) or a Resend key with access to the verified sender domain and segment; with Resend, the signup form also needs the brain's own [outgoing email](/docs/interface-setup#email). Use a separate key from transactional mail. Testing checks read access without creating subscribers or sending. Disconnect before switching provider or segment. Rebuild the site after connecting, pausing or removing newsletter delivery to update the signup form. The operator controls `autoSendOnPublish`; pausing suppresses automatic sends, without replaying skipped posts.
+With `plugins.newsletter.ownerDelivery: true` and no deployment provider, admins set it up in Studio under **Connections → Connect something → Newsletter**. Supply a Buttondown key (double opt-in) or a Resend key with access to the verified sender domain and segment; with Resend, the signup form also needs the brain's own [outgoing email](/docs/interface-setup#email). Use a separate key from transactional mail. Testing checks read access without creating subscribers or sending. Disconnect before switching provider or segment. Rebuild the site after connecting, pausing or removing newsletter delivery to update the signup form. The operator controls `autoSendOnPublish`; pausing suppresses automatic sends, without replaying skipped posts.
 
-With `plugins.content-pipeline.ownerSchedule: true`, **Studio → Brain → Capabilities → Publishing schedules** controls scheduled publication, queued checks and scheduled draft generation together. Pausing stops the scheduler, not manual publishing, other automations or deliveries already in progress. The queue remains and overdue work may run on resume. The operator sets cron expressions. Personal LinkedIn OAuth stays with the Anchor in Publish, not in shared connections.
+With `plugins.content-pipeline.ownerSchedule: true`, **Publishing schedules** on the **Capabilities** page in Studio controls scheduled publication, queued checks and scheduled draft generation together. Pausing stops the scheduler, not manual publishing, other automations or deliveries already in progress. The queue remains and overdue work may run on resume. The operator sets cron expressions. Personal LinkedIn OAuth stays with the Anchor in Publish, not in shared connections.
 
 For deployment-managed newsletter credentials:
 
@@ -89,7 +89,7 @@ plugins:
 
 With a provider:
 
-- Newsletters publish through the content pipeline, so they appear on the Publishing board. A sent issue records `sentAt`. When the provider never answers, the issue is **May have gone out** and is not sent again until you check and choose **Send again…**. The brain then asks Buttondown whether it has the issue, and sends nothing if it does. Resend is not asked: look at its broadcasts first.
+- Newsletters publish through the content pipeline, so they appear on the **Publishing** page. A sent issue records `sentAt`. When the provider never answers, the issue is **May have gone out** and is not sent again until you check and choose **Send again…**. The brain then asks Buttondown whether it has the issue, and sends nothing if it does. Resend is not asked: look at its broadcasts first.
 - In the mail, links to entries lead to their page on the site, links within the site have their full address, and pictures are shown. This needs the brain's domain. A draft, an entry without a page or a picture that is not public is there by its words, and the log names a picture that was left out. The brain serves the pictures at `/newsletter-pictures/<id>`, so an issue that was sent keeps them as long as the picture and the newsletter provider stay.
 - The footer signup form gives new, existing and unsubscribed addresses the same response. A visitor confirms by email before anything changes on the list:
   - **Resend** sends no confirmation, so the brain mails one: a link to `/subscribe/confirm` on the brain's configured domain, where one button subscribes the address, or subscribes it again after it unsubscribed. The link works once, for a day. Until then nothing changes at Resend. This needs the brain's [outgoing email](/docs/interface-setup#email) and a domain; without them the form is not shown, a posted signup is refused, and the log says why at the start. Rebuild the site after setting up email. The brain mails one address at most three times a day and sends at most 100 confirmations an hour.
@@ -97,7 +97,7 @@ With a provider:
 - Another capability that signs someone up, such as Paperstage's paid waitlist, goes through the same confirmation, unless it verified the address itself with a mailed link or, with Resend, the address is on the list already. The visitor is answered the same either way.
 - The public signup endpoint accepts up to 10 attempts per hour from one network and 100 across all visitors, including malformed submissions. Of the 100, only 20 go to networks that made an attempt in that hour already; the other 80 are kept for a network's first, so a few networks cannot close the form for everyone. Further attempts get HTTP 429 until the window resets. Behind a proxy other than Cloudflare, set [`http.proxy`](/docs/brain-yaml-reference) to match it. Until then the brain cannot tell visitors apart, and all of them together have the 20.
 - Admins can list, add and remove subscribers with `newsletter_subscribers`; an address an admin adds is subscribed at once, without a confirmation.
-- `autoSendOnPublish: true` mails each blog post once, when it is first published, now or from the queue. The brain writes a newsletter from the post and puts it in the publishing queue, where it goes out like any other issue: it appears on the Publishing board, waits while the schedule is paused, and is **Failed** or **May have gone out** when the send goes wrong. Publishing the post again, such as after a correction, sends nothing, also when you deleted its newsletter. A post that arrives already published, or a draft that already has a `publishedAt` date, is not mailed. To mail one of those, write a newsletter from it and publish that.
+- `autoSendOnPublish: true` mails each blog post once, when it is first published, now or from the queue. The brain writes a newsletter from the post and puts it in the publishing queue, where it goes out like any other issue: it appears on the **Publishing** page, waits while the schedule is paused, and stands under **Could not go out** or **May have gone out** when the send goes wrong. Publishing the post again, such as after a correction, sends nothing, also when you deleted its newsletter. A post that arrives already published, or a draft that already has a `publishedAt` date, is not mailed. To mail one of those, write a newsletter from it and publish that.
 
 The `publishing` bundle schedules a weekly newsletter draft (Mondays), skipped while a draft exists or when there is no post to draw from. Without a provider, newsletter entries are still kept and drafted, but not sent.
 
@@ -140,7 +140,7 @@ If the domain is proxied through Cloudflare (automatic setup), Cloudflare inject
 What you get:
 
 - **Traffic snapshots.** A daily check stores each day's traffic in weekly `traffic-snapshot` entries (restricted, read-only), and backfills earlier days Cloudflare still returns.
-- **Studio → Publishing → Traffic** (Admin): choose **Today** for Cloudflare totals since midnight UTC, including the most-read pieces, pages, referrers and countries. Refresh to update; live reads are reused for 30 seconds and can lag. If Cloudflare is unavailable, Studio says so instead of reporting zero. The 7, 30 (default), 90 and All ranges use completed days ending yesterday, with a daily chart and publish dates. The owner's own pages (`/studio`, `/login`, `/dashboard`, …) are counted apart.
+- **Visitors** in Studio (Admin): choose **today** in its title for Cloudflare totals since midnight UTC, including the most-read pieces, pages, referrers and countries. Refresh to update; live reads are reused for 30 seconds and can lag. If Cloudflare is unavailable, Studio says so instead of reporting zero. The last 7, 30 (to begin with) and 90 days and the time since counting began use completed days ending yesterday, with a daily chart and publish dates. The owner's own pages (`/studio`, `/login`, `/dashboard`, …) are counted apart.
 - **Reports** for Admin callers through `system_analytics`: `traffic-overview`, `traffic-series` and `traffic-by-entity`. Ask the brain ("how did last month's posts do?") or call them directly.
 
 ## Stock photos
@@ -157,13 +157,13 @@ plugins:
 
 ## LinkedIn profile import
 
-The `linkedin-import` add-on fills the Anchor profile from the Anchor's LinkedIn profile. It appears in **Studio → Settings → Connections → LinkedIn profile**, only to the Anchor (an Admin who is the Anchor):
+The `linkedin-import` add-on fills the Anchor profile from the Anchor's LinkedIn profile. It has a page in Studio, **LinkedIn profile**, only to the Anchor (an Admin who is the Anchor):
 
-1. **Connect LinkedIn** sends you to LinkedIn's consent page and back. The token is stored encrypted in your Account settings, under **LinkedIn**; it never reaches the browser.
+1. **Connect LinkedIn** sends you to LinkedIn's consent page and back. The token is stored encrypted with your own settings; it never reaches the browser.
 2. For each of name, headline, industry, location, website and the profile story, the page shows the profile's value, LinkedIn's value and what an import would do: **Fill** (the profile has no value, or still holds a placeholder), **Keep yours** (you wrote something different) or **Same**.
 3. **Import from LinkedIn** asks for confirmation with the fields it would fill, and writes only if neither side changed since the preview.
 
-**Disconnect LinkedIn** forgets the token. Only members in the European Economic Area can consent to the LinkedIn API this uses (Member Data Portability). Account settings need `BRAIN_ENCRYPTION_KEY`.
+**Disconnect LinkedIn** forgets the token. Only members in the European Economic Area can consent to the LinkedIn API this uses (Member Data Portability). This needs `BRAIN_ENCRYPTION_KEY`.
 
 Configure either your own LinkedIn app or the managed broker, not both:
 

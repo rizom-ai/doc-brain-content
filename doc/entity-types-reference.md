@@ -699,7 +699,7 @@ Assignments and milestones can name one coordinator in `owner` as a list of memb
 
 ### `project`
 
-Create work briefs in **Chat → Projects**. Each file in `project/` has `title`, `goal`, `grouping`, `value` and `phase` (`planned`, `active`, `completed`, `archived`). The body contains working instructions. Its stable `work-` ID comes from the exact grouping key and value, not the display title. Briefs can be shared or restricted, never public. Cards and documents carry membership; private conversation links are not stored in this file. Before upgrading a legacy portfolio, [move its files to `case-study/`](/guides/self-hosting#portfolio-to-case-study) and migrate typed references.
+Start a project on the **Projects** page in Studio; its brief is this entry. Each file in `project/` has `title`, `goal`, `grouping`, `value` and `phase` (`planned`, `active`, `completed`, `archived`). The body contains working instructions. Its stable `work-` ID comes from the exact grouping key and value, not the display title. Briefs can be shared or restricted, never public. Tasks and documents carry membership; private conversation links are not stored in this file. Before upgrading a legacy portfolio, [move its files to `case-study/`](/guides/self-hosting#portfolio-to-case-study) and migrate typed references.
 
 ### `case-study`
 

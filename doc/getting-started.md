@@ -27,15 +27,16 @@ Each Brain has its own address. Bookmark yours. If your team already has a Brain
 
 ## <a name="save-your-first-note"></a>Save your first note
 
-Open **Studio → Home**. If you see only **Account**, ask your administrator about [Trusted access](/docs/studio#signing-in-and-roles). If you can open Home but can’t save a note, ask whether your role allows you to create notes on this Brain.
+Open **Studio**. If you see only what is public and your own page, ask your administrator about [Trusted access](/docs/studio#signing-in-and-roles). If you can’t save a note, ask whether your role allows you to create notes on this Brain.
 
-Write a note. Here’s an example you can try:
+Write a note in the box. Here’s an example you can try:
 
 > We chose the supplier with Saturday support because Saturday is our busiest day. Reconsider if the cheaper supplier starts answering calls on Saturdays.
 
-1. **Choose who can read it.** A fresh Home tab starts at **Shared** on Team Brains and **Public** elsewhere by default. Home remembers your last choice in that tab. **Shared** includes everyone with trusted access, including trusted Brains. Admins can also choose **Restricted** for admins only. [Check who has access](/docs/content-management#visibility) before using real material.
-2. Check the audience on the save button, then select it (for example, **Save shared note**). Open the saved note and check the text and audience.
-3. In **Chat**, ask “What would make us reconsider our supplier?” Check the answer against the note. Look for both conditions: a cheaper offer and someone answering calls on Saturdays. If the answer misses one, ask it to quote the note.
+1. Choose **Keep as a note, only for you**. The note opens, and nobody else can read it. If the box doesn’t offer that, the Brain has no encryption key: choose **New note** instead, and pick who can read it there.
+2. **Choose who can read it.** Give the note a title, then choose the words **Only you can read it** and pick who may. Trusted members are the **Shared** audience. It includes everyone with trusted access, including trusted Brains. Admins can also choose **Restricted** for admins only. [Check who has access](/docs/content-management#visibility) before using real material.
+3. Check the text, and the sentence that says who can read it.
+4. In the box or in **Chat**, ask “What would make us reconsider our supplier?” Check the answer against the note. Look for both conditions: a cheaper offer and someone answering calls on Saturdays. If the answer misses one, ask it to quote the note.
 
 **That’s enough to start.** If the answer looks wrong, [check the source](/docs/troubleshooting#wrong-answer). Before using real material, [check who can see it](/docs/visibility). Next, [bring in a draft](/guides/writer#bring-your-drafts-in), [collect research](/guides/researcher) or [work with your team](/guides/team#join-your-team). The instructions below are for people running their own Brain.
 
@@ -86,13 +87,13 @@ Keep the key stable. A Brain started with a different key cannot read what was s
 
 You need a running model server and two compatible models: one for conversation and one for indexing. For a new instance, use non-interactive setup. In `brain.yaml`, set `model` and `embeddingModel` to the installed `local:` IDs and `modelRuntime.url` to your server. See [text models](/docs/brain-yaml-reference#model) and [supported embedding models](/docs/brain-yaml-reference#embeddingmodel) before choosing. Installing the Brain does not install those models on your computer.
 
-Start the Brain and check **Settings → Models** if available. Test with a harmless note. Changing the embedding model on an existing Brain can rebuild the index. Check other features and providers separately before assuming all processing stays local.
+Start the Brain and check the **Models** page in Studio if available. Test with a harmless note. Changing the embedding model on an existing Brain can rebuild the index. Check other features and providers separately before assuming all processing stays local.
 
 ## <a name="invite-other-people"></a>Invite other people
 
-To receive setup links and invitations by email instead, set `MAIL_TO` (the address to send the first setup link to), `MAIL_API_KEY` (a Resend API key), and `MAIL_FROM` (a verified Resend sender). The personal, professional, and team recipes wire these into `brain.yaml`. Mail is optional: with none of them set, the brain logs the first setup link. Once `MAIL_API_KEY` is set, `MAIL_TO` and `MAIL_FROM` are required too, and a deploy without them stops at env validation. People are added in Studio under Settings → People → Invitations → Add a person; the invitation is emailed only once setup email is configured, and otherwise you copy the invite link and send it yourself.
+To receive setup links and invitations by email instead, set `MAIL_TO` (the address to send the first setup link to), `MAIL_API_KEY` (a Resend API key), and `MAIL_FROM` (a verified Resend sender). The personal, professional, and team recipes wire these into `brain.yaml`. Mail is optional: with none of them set, the brain logs the first setup link. Once `MAIL_API_KEY` is set, `MAIL_TO` and `MAIL_FROM` are required too, and a deploy without them stops at env validation. People are added in Studio with **Invite someone** on the **People** page; the invitation is emailed only once setup email is configured, and otherwise the page gives you the link to pass on yourself.
 
-For manual delivery, choose **Copy** before closing the result. Send the single-use link privately, then open **Review → Confirm delivered**. The person can’t register until you confirm. Lost the link? **Review → Resend** creates a replacement after confirmation. Pass on the new link instead of the old one.
+To pass a link on yourself, copy it before closing the result. Send the single-use link privately, then open the person and choose **It was delivered**. The person can’t register until you do. Lost the link? **More → Make a new link** makes another. Pass on the new link instead of the old one.
 
 ## <a name="recipes"></a>Recipes
 

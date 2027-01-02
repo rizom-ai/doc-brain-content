@@ -25,7 +25,7 @@ Interfaces are selected by the active capability bundles, then refined with `add
 
 ## Shared setup
 
-**Connecting your own assistant?** Start with [Account → Apps & devices → AI tools](/docs/studio#connect-an-assistant). You don't need to start a second Brain.
+**Connecting your own assistant?** Start with [You → AI tools](/docs/studio#connect-an-assistant). You don't need to start a second Brain.
 
 **Running the Brain?** Follow [local setup](/docs/getting-started#prerequisites) once. Interactive setup saves the provider key. Don't copy a template over an existing secrets file. For a non-interactive install, follow [Model keys](/docs/getting-started#model-keys).
 
@@ -181,8 +181,8 @@ The `web-chat` interface serves guest chat at `/ask`: site visitors ask question
 **Setting a budget can open guest chat.** There is no separate on/off switch in Studio. The budget also covers other enabled public features. Review public content and the operator's configuration before approving spending.
 
 1. **Operator:** check the HTTPS site address, the chat bundle and whether `plugins.web-chat.guest` is blocked. To keep guest chat off even with a budget, configure `guest: false` under `plugins.web-chat` and apply the configuration. Don't change a shared budget just to block one feature.
-2. **Admin:** inspect **Chat → Visitor questions → ••• → Spending**. Only with authorization, use **Set budget** to review and confirm a monthly amount and an optional daily ceiling in USD. A daily ceiling of zero means **no daily cap**, not zero spending. The site and preview draw on the same budget.
-3. **Verify:** check **Chat → Visitor questions** for readiness and activity. While the index loads, the Brain may not be ready to answer. Open `/ask` signed out without sending a question. With no budget the normal guest route redirects to Studio Chat or returns `404` without Studio. With an exhausted budget the page can still load. A page load does not prove a paid answer works.
+2. **Admin:** open the **Spending** page. Only with authorization, use **Set budget** to review and confirm a monthly amount and an optional daily ceiling in USD. A daily ceiling of zero means **no daily cap**, not zero spending. The site and preview draw on the same budget.
+3. **Verify:** check the **Visitor questions** page for readiness and activity. While the index loads, the Brain may not be ready to answer. Open `/ask` signed out without sending a question. With no budget the normal guest route redirects to Studio Chat or returns `404` without Studio. With an exhausted budget the page can still load. A page load does not prove a paid answer works.
 
 Each answer holds a fixed cap on the brain's budget while it runs, and is charged what it measurably cost. A question that fails is charged for the AI calls it finished, and one whose visitor leaves is finished and charged as usual. The cap is charged only when the cost cannot be measured, such as an answer cut off at its three-minute limit. Once the brain's budget for the month (or its daily ceiling) is used, guest questions are refused until it starts over or the budget is raised. Per-visitor and site-wide rate limits apply as well.
 
@@ -210,7 +210,7 @@ Offers last up to ten minutes and reviews up to two. Review and replies are reco
 
 ### The guest monitor
 
-**Chat → Visitor questions** in Studio is also the monitor: whether guest chat is on, the brain's budget and what it has spent this month, questions and measured cost today, questions screened out by reason, answers given unscreened because screening failed, and the recent questions. An Admin can save a recent question as a note.
+**Visitor questions** in Studio is the monitor: whether guest chat is on, what guests asked today or this month and what it cost, questions screened out by reason, answers given unscreened because screening failed, and the recent questions. An Admin can save a recent question as a note.
 
 See the [web chat README](https://github.com/rizom-ai/brains/blob/main/interfaces/web-chat/README.md) for the guest API, origins, and page composition.
 
@@ -223,8 +223,8 @@ Common local URLs:
 ```text
 http://localhost:8080/           # public site or dashboard route, depending on bundle/config
 http://localhost:8080/studio     # Studio when enabled
-http://localhost:8080/studio/workspaces/studio%3Aaccount # self-service Account workspace
-http://localhost:8080/studio/workspaces/admin%3Aadministration # Admin-only People page: People, Invitations, Access activity
+http://localhost:8080/studio/workspaces/studio%3Aaccount # your own page, You
+http://localhost:8080/studio/workspaces/admin%3Aadministration # People, for admins
 http://localhost:8080/dashboard  # dashboard when enabled
 http://localhost:8080/chat       # authenticated native Studio Chat when enabled
 http://localhost:8080/ask        # guest Web Chat while guest chat is on; otherwise redirects to /chat
@@ -298,13 +298,13 @@ What the job made is still stored in the brain.
 
 ### Shared connections in Studio
 
-On **Studio → Settings → Connections**, admins can manage the shared connections the operator has delegated. These are not tied to the admin who set them up. Use a secure browser session (HTTPS or loopback) and a stable `BRAIN_ENCRYPTION_KEY`. Store the key separately from backups of the runtime database. Markdown alone does not restore connections. Never paste credentials into chat or an agent tool.
+On the **Connections** page in Studio, admins can manage the shared connections the operator has delegated. These are not tied to the admin who set them up. Use a secure browser session (HTTPS or loopback) and a stable `BRAIN_ENCRYPTION_KEY`. Store the key separately from backups of the runtime database. Markdown alone does not restore connections. Never paste credentials into chat or an agent tool.
 
 New web-enabled instances delegate Discord, Slack Socket Mode and outgoing mail through Resend or Lettermint. Existing installations opt in under `plugins` in `brain.yaml` and restart once. [Delegation settings](/docs/brain-yaml-reference#owner-delegation) do not install plugins, change permissions or override deployment credentials. A deployment override can mask a saved connection; disconnect before a permanent handover. Do not point two web listeners at one bot. Workers read active delivery settings when sending, never start listeners.
 
 You can also ask the brain, in Chat or from an AI assistant connected over MCP, to set up a connection. It answers an Admin with a link to the right form and can fill in details you give it, such as a sender address or a LinkedIn client ID. Check them, enter any credential in the form and save. The link changes nothing by itself and never carries a credential. Some details, such as the GitHub repository, can only be entered in the form.
 
-Use **Add connection** to see installed services, setup requirements and account limits. Select **Manage** on an existing account to change it. **Connect** and **Save changes** check the account and its access first, and save nothing when that fails. Leave credentials blank on edits to keep them. A pause prevents new activity but retains settings; already admitted work can finish and queued deliveries may fail or retry. Save while paused to rotate credentials without resuming. **Disconnect** forgets credentials here, not at the provider. Existing conversations and content stay. Revoke credentials at the provider when retiring a bot. Delivery still depends on provider permissions, event subscriptions and availability.
+Use **Connect something** to see the services there are and what each needs. Open an existing connection to change it. **Connect** and **Save** check the account and its access first, and save nothing when that fails. Leave credentials blank on edits to keep them. A pause prevents new activity but retains settings; already admitted work can finish and queued deliveries may fail or retry. Save while paused to rotate credentials without resuming. **Disconnect** forgets credentials here, not at the provider. Existing conversations and content stay. Revoke credentials at the provider when retiring a bot. Delivery still depends on provider permissions, event subscriptions and availability.
 
 ### Discord adapter
 
@@ -314,7 +314,7 @@ Create a Discord application and bot in the [Discord Developer Portal](https://d
 
 On a new web-enabled scaffold, the operator supplies a stable `BRAIN_ENCRYPTION_KEY` (at least 32 characters of high-entropy secret material). Keep this key outside the content repository and back it up separately from the runtime database. It also protects the bot's Matrix keys: a brain that loses it can no longer take part in the encrypted room it shares with a trusted peer brain, and Matrix cannot turn that encryption off. On an existing installation also enable `plugins.chat.ownerDiscord: true` and restart. This requires the `chat` interface, Studio and authentication. It does not install code.
 
-1. As an admin, open **Studio → Settings → Connections → Add connection** and choose **Discord**. Give the connection a recognizable name. Use HTTPS or local loopback. Enter the bot token here, never in conversation.
+1. As an admin, open **Connections → Connect something** in Studio and choose **Discord**. Give the connection a recognizable name. Use HTTPS or local loopback. Enter the bot token here, never in conversation.
 2. Add one to twenty text or announcement channel IDs. Use Discord's Developer Mode to copy IDs. DMs and background link capture start off. Mentions and threaded replies start on. `spaces` can still record messages independently of replies. **Team channel IDs** are the channels [only your team can read](#what-the-brain-shows-in-a-shared-place); in the others the brain uses public content only.
 3. **Connect Discord** reads the application and channels from Discord, stores the encrypted settings and starts the listener. It saves nothing when that check fails, and sends no message. Mention the bot in a selected channel to check actual delivery. A running listener is not a delivery receipt.
 4. Change options and save, leaving the token blank to keep it, or paste a replacement for the same application. **Disconnect** stops the listener and clears the saved connection. It does not revoke the token at Discord or erase existing knowledge. Disconnect before switching bots or transferring management to the deployment.
@@ -471,11 +471,11 @@ This covers everything it posts: answers, recalled memory, cards, links, files, 
 
 Decisions, insights, tasks and proposed comments are made only from what the team says. In a place only the team can read, that is everyone who writes there, with or without a linked account. Where guests can read too, it is the team members: people linked to the brain at Trusted level or above, and accounts the brain's configuration trusts (under `admins`, `anchors` or `trusted`, or by a rule). Everyone else there is a guest, whose words are not used, even in a channel of the brain's `spaces`. When a member answers a guest, the record holds what the member said and nothing the guest wrote: “Agreed, we launch on Tuesday” is recorded, a bare “yes” is not. What was recorded before this rule stays. Messages stored before it still count in a place only the team can read; where guests can read, nothing new is recorded from them.
 
-**Discord and Slack** don't tell the brain reliably who can read a channel, so an admin does. Under **Studio → Settings → Connections**, open the connection and enter the **Team channel IDs**: the channels only your team can read. An operator-managed adapter has `teamChannels` for the same list. While the list is empty, channels in the brain's `spaces` count as the team's. Once it has an entry, only the channels in it do. Leave a channel out when guests can read it.
+**Discord and Slack** don't tell the brain reliably who can read a channel, so an admin does. On the **Connections** page in Studio, open the connection and enter the **Team channel IDs**: the channels only your team can read. An operator-managed adapter has `teamChannels` for the same list. While the list is empty, channels in the brain's `spaces` count as the team's. Once it has an entry, only the channels in it do. Leave a channel out when guests can read it.
 
 **A Discord or Slack channel can lead into a room.** With the brain's own homeserver, an admin connects one of the team's channels to a room in Studio: open the room in Chat, select who is in it and choose **Connect a channel**. New messages then go both ways, and everyone who reads the channel reads the room. The brain posts what people write in Studio under their own names. On Discord, the bot needs **Manage Webhooks** and **Read Message History** in that channel for this, besides Message Content Intent. On Slack, the app needs the bot scope `chat:write.customize`, besides those for [reading channels and files](#slack-adapter); an answer goes into the thread it belongs to, and a channel shared with another organization cannot be connected. An admin can remove what one person wrote there, or disconnect the channel and keep or delete what came from it.
 
-Removing someone's messages takes them out of the room and blanks them, with the person's name, in the conversation the brain stored. It does not touch what was already made from them: notes, decisions, insights and tasks stay, with the names they mention, and so do the original messages on Discord or Slack. To remove those records too, an Admin opens each one in Studio and chooses **Delete entry** in its menu. For a decision or insight, open it on the **Memory** page and choose **Edit** first. Notes and action items are in the **Library**.
+Removing someone's messages takes them out of the room and blanks them, with the person's name, in the conversation the brain stored. It does not touch what was already made from them: notes, decisions, insights and tasks stay, with the names they mention, and so do the original messages on Discord or Slack. To remove those records too, an Admin opens each one in Studio and chooses **More → Delete this**. A decision or insight opens on the **Memory** page, and a task on **Tasks**: choose the words **in the editor** there first.
 
 **Matrix** says who is in a room, and the brain looks again for every answer. People who are only invited count too. Someone from another server, or another team's brain, is unknown until linked to a person here. A room people can join by themselves, or whose history anyone can read, is public. Inviting someone the brain does not know lowers the room from the next answer on, and earlier answers written for the team are not used there again. Asked about them, the brain says that others can read along now.
 
@@ -493,7 +493,7 @@ Recommended production settings:
 - disable `allowDMs` unless direct messages are intentional;
 - grant `trusted` or `admin` only to users who may supply reusable uploads or perform writes.
 
-Public senders on Discord, Slack and Matrix share the [public Ask budget](#switching-guest-chat-on). The `web` bundle includes `public-spend`; the `chat` bundle alone does not. Set the budget in **Studio → Chat → Visitor questions → ••• → Spending**. Review guest access first: setting a budget can also open the site's Ask box.
+Public senders on Discord, Slack and Matrix share the [public Ask budget](#switching-guest-chat-on). The `web` bundle includes `public-spend`; the `chat` bundle alone does not. Set the budget on the **Spending** page in Studio. Review guest access first: setting a budget can also open the site's Ask box.
 
 Each public agent turn reserves $0.05, including suggested prompts, confirmed actions that can generate a reply, and each automatically captured link. The brain counts the measured cost when available and the full $0.05 otherwise. Without available credit, it replies “This brain cannot answer right now.” and skips background link capture silently. Cancelling an action needs no credit. Owners and senders with a trusted or admin role do not use this budget.
 
@@ -501,7 +501,7 @@ Public users' platform attachments are not downloaded or passed to the agent. Di
 
 ## Email
 
-In **Studio → Settings → Connections → Add connection → Outgoing email**, choose one provider for invitations and notifications. Enter the sender address and credentials, test, review and connect. No test sends mail. Verify the sending domain with the provider first. Newsletter delivery, IMAP and first-passkey setup are separate.
+In Studio, under **Connections → Connect something → Outgoing email**, choose one provider for invitations and notifications. Enter the sender address and credentials, test, review and connect. No test sends mail. Verify the sending domain with the provider first. Newsletter delivery, IMAP and first-passkey setup are separate.
 
 - **Resend** (`plugins.email.ownerResend: true`): use a key with domain read and sending access. Testing checks domain verification, not permission to send.
 - **Lettermint** (`plugins.email.ownerLettermint: true`): [enable SMTP in the project](https://lettermint.co/docs/guides/send-email-with-smtp) and enter its project API token. The Brain uses `smtp.lettermint.co:587` with mandatory STARTTLS and username `lettermint`.
@@ -539,7 +539,7 @@ Until 0.3.0 each is also read under its former name, `SETUP_EMAIL_TO`, `SETUP_EM
 
 All three may stay unset. Without `apiKey` or `from` the brain logs a warning and sends no mail: it logs the setup link instead, and invitations are shared as manual links.
 
-An admin can send notifications somewhere else without changing `MAIL_TO`: in **Studio → Settings → Alerts**, set an address, send a test alert, or go back to the configured one. The address set there wins over `defaultRecipient` until it is removed, and it is kept in the brain's runtime state, so a restart keeps it.
+An admin can send notifications somewhere else without changing `MAIL_TO`: on the **Alerts** page in Studio, set an address, send a test alert, or go back to the configured one. The address set there wins over `defaultRecipient` until it is removed, and it is kept in the brain's runtime state, so a restart keeps it.
 
 Every message goes out under the brain's own name, from its anchor profile, before the `from` address: a brain named The Fourth sends as `The Fourth <brain@example.com>`. A name written in `from` is used only while the brain has none.
 

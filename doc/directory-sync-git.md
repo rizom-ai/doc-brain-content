@@ -84,7 +84,7 @@ plugins:
 ```
 
 1. Create a **private, empty** repository, without a README, license or first commit. Limit who can reach it: **everyone who can read the repository sees restricted content, earlier versions and deleted entries**, whatever their role in the brain. Everyone who can write to it can change or delete content in the brain.
-2. Open **Settings → Connections → Add connection → GitHub**. Enter the repository's name as GitHub writes it, a branch such as `main`, how often to check for changes in minutes (1–1440), and a fine-grained token for this repository only, with Contents read and write. Confirm and choose **Connect GitHub**. The brain checks the repository and the token first, and saves nothing when that fails. The token is stored encrypted, never in the checkout or `brain.yaml`.
+2. Open **Connections → Connect something → GitHub**. Enter the repository's name as GitHub writes it, a branch such as `main`, how often to check for changes in minutes (1–1440), and a fine-grained token for this repository only, with Contents read and write. Confirm and choose **Connect GitHub**. The brain checks the repository and the token first, and saves nothing when that fails. The token is stored encrypted, never in the checkout or `brain.yaml`.
 
 ```text
 the repository is private, empty, not a fork, not archived, and writable
@@ -120,7 +120,7 @@ History the brain [kept without a repository](#local-history) goes to the connec
 
 ### Move to another repository
 
-Choose **Move to another repository** in **Connections → GitHub**, or **Add connection → GitHub** when the brain's repository comes from `brain.yaml`. Enter an empty private repository and a token for it.
+Choose **Move to another repository** in **Connections → GitHub**, or **Connect something → GitHub** when the brain's repository comes from `brain.yaml`. Enter an empty private repository and a token for it.
 
 ```text
 the new repository passes the same checks as a first one

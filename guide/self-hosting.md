@@ -64,13 +64,13 @@ visibility: restricted
 # Client notes
 ```
 
-Keep a copy of the originals. Try one file first and check its visibility in Studio → Library → Notes. See [visibility levels](/docs/content-management#visibility).
+Keep a copy of the originals. Try one file first and check who can read it under **Notes** in Studio. See [visibility levels](/docs/content-management#visibility).
 
 Your content lives in `brain-data/`. A Markdown file at the top becomes a note. One placed directly in `note/` is moved to the top. Every folder is read as an entity type: one named after a type, such as `brain-data/link/`, holds files of that type, each with the fields the type needs at the top, and images go in `brain-data/image/`. Other top-level folders are skipped. Keep the structure of a notes folder by putting it under `note/`: `brain-data/note/projects/client.md` appears in the Projects folder in Notes. A file that does not match its type is renamed with `.invalid` and left for you to fix.
 
 The brain keeps the folder and itself in step while it runs: add or edit a file and the brain updates; change something in chat or Studio and the file changes.
 
-To open a hosted brain's files on your computer, mount its drive: in Studio under **Account → Apps & devices → Drive**, create an app password, allowing saving changes if you want to edit, and follow the steps for macOS Finder, Windows, GNOME Files or rclone.
+To open a hosted brain's files on your computer, mount its drive: in Studio under **You → As a drive on your computer**, create an app password, allowing saving changes if you want to edit, and follow the steps for macOS Finder, Windows, GNOME Files or rclone.
 
 To work in Obsidian, [create a separate empty vault](/guides/obsidian#start-with-a-new-vault) before enabling the plugin. Don't connect your private archive to try it out.
 
@@ -86,7 +86,7 @@ Exact steps: [Directory sync and git](/docs/directory-sync-git).
 
 ## Back up and recover a local brain
 
-**Saved** means the brain accepted the edit. File sync runs separately. Check **Settings → Sync** for problems and verify recent edits, especially visibility changes, in the files. A copy of `brain-data/` alone is not a backup of the running brain.
+**Saved** means the brain accepted the edit. File sync runs separately. Check the **Sync** page for problems and verify recent edits, especially visibility changes, in the files. A copy of `brain-data/` alone is not a backup of the running brain.
 
 1. Stop the brain normally and wait for both web and worker processes to exit. Resolve export errors before relying on the Markdown copy.
 2. Copy the stopped instance to protected storage, including `data/` (databases and passkeys), `brain-data/`, `brain.yaml`, package manifest, `bun.lock`, local source and any custom storage paths. Secure secrets separately. Keep the backup out of Git.

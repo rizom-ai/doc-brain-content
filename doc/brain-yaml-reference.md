@@ -185,7 +185,7 @@ An explicit `provider:` prefix selects the provider; a bare name is matched to o
 
 ### `ownerModels`
 
-An optional per-role policy for **Studio → Settings → Models**. Omit a role to keep it deployment-managed. An exact ID such as `openai:gpt-5.6-luna` permits only that model; `openai:*` delegates compatible models in that provider’s catalog for that task. Existing exact lists stay exact. To offer more models, an operator can add IDs or a provider wildcard and restart.
+An optional per-role policy for the **Models** page in Studio. Omit a role to keep it deployment-managed. An exact ID such as `openai:gpt-5.6-luna` permits only that model; `openai:*` delegates compatible models in that provider’s catalog for that task. Existing exact lists stay exact. To offer more models, an operator can add IDs or a provider wildcard and restart.
 
 ```yaml
 ownerModels:
@@ -420,13 +420,13 @@ plugins:
     ownerAutomation: enabled
 ```
 
-After restarting the deployment, use **Studio → Brain → Capabilities**. Changes apply to new work in both web and worker processes without restarting. In-progress work can finish. Queued jobs check the policy when they start. See [Studio](/docs/studio) for catch-up behavior. `topics.enableAutoExtraction: false` and `faq.enabled: false` still take priority. Shared space pickup requires configured `spaces`; this control never adds spaces, changes their recording policy or changes the visibility of memory.
+After restarting the deployment, use the **Capabilities** page in Studio. Changes apply to new work in both web and worker processes without restarting. In-progress work can finish. Queued jobs check the policy when they start. See [Studio](/docs/studio) for catch-up behavior. `topics.enableAutoExtraction: false` and `faq.enabled: false` still take priority. Shared space pickup requires configured `spaces`; this control never adds spaces, changes their recording policy or changes the visibility of memory.
 
 Set the same stable `BRAIN_ENCRYPTION_KEY` in both processes. Without a key, only the initial policy can run, and only if no prior owner choice exists. Undecryptable choices stop the affected automation. Back up the runtime database and key separately. Removing delegation restores operator behavior; re-delegating restores the saved owner choice, not a new initial value. A change of authority therefore calls for an explicit review. These admin controls do not install code, grant team access, alter deployment files or accept assistant commands.
 
 ### `chat.ownerDiscord`
 
-Set to `true` to let admins add up to ten named Discord bots under **Studio → Settings → Connections**. Each requires a distinct application and separate channels, even while paused. New non-headless scaffolds set this flag. It defaults to `false` for existing installations. Select the `chat` interface and configure a stable `BRAIN_ENCRYPTION_KEY` before saving credentials. A configured `plugins.chat.adapters.discord` or the complete Discord environment trio takes precedence over Studio and makes its settings read-only. See [Discord setup](/docs/interface-setup#studio-managed-bot).
+Set to `true` to let admins add up to ten named Discord bots under **Connections** in Studio. Each requires a distinct application and separate channels, even while paused. New non-headless scaffolds set this flag. It defaults to `false` for existing installations. Select the `chat` interface and configure a stable `BRAIN_ENCRYPTION_KEY` before saving credentials. A configured `plugins.chat.adapters.discord` or the complete Discord environment trio takes precedence over Studio and makes its settings read-only. See [Discord setup](/docs/interface-setup#studio-managed-bot).
 
 ### `conversation-memory`
 
@@ -528,7 +528,7 @@ plugins:
       repositories: [example-team/brain-content]
 ```
 
-Use supervised `brain start` and a stable `BRAIN_ENCRYPTION_KEY`. An empty, private repository is then connected in **Settings → Connections → GitHub**, with a token for that repository that can read and write its contents. No restart is needed. Until then, and after a disconnect, the brain keeps local history; connecting sends that history along. Everyone who can read the repository sees restricted content, earlier versions and deleted entries. [How connecting works](/docs/directory-sync-git#connect-a-private-github-repository-in-studio).
+Use supervised `brain start` and a stable `BRAIN_ENCRYPTION_KEY`. An empty, private repository is then connected in Studio under **Connections → GitHub**, with a token for that repository that can read and write its contents. No restart is needed. Until then, and after a disconnect, the brain keeps local history; connecting sends that history along. Everyone who can read the repository sees restricted content, earlier versions and deleted entries. [How connecting works](/docs/directory-sync-git#connect-a-private-github-repository-in-studio).
 
 ## Environment interpolation
 

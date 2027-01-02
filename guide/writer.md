@@ -60,7 +60,7 @@ Exact steps: [Content management](/docs/content-management), [Entity types](/doc
 
 ## Say how you sound
 
-The **style guide** says how you write: a summary of your voice, its traits, words to prefer and avoid, and guidance in your own words. It governs everything the brain drafts for you: posts, excerpts, newsletter introductions, LinkedIn drafts. Edit it in Studio under **Brain → Identity → Style Guide**, or ask the brain in chat to update it.
+The **style guide** says how you write: a summary of your voice, its traits, words to prefer and avoid, and guidance in your own words. It governs everything the brain drafts for you: posts, excerpts, newsletter introductions, LinkedIn drafts. Edit it in Studio: open **This brain** and choose its way of writing, or ask the brain in chat to update it.
 
 Write it the way you would brief an editor. The brain drafts from the style guide's own text and does not open essays it names, so paste a passage or two from essays you are proud of into it to give it examples as well as rules.
 
@@ -70,7 +70,7 @@ Exact steps: [Studio](/docs/studio#brain), [Entity types](/docs/entity-types-ref
 
 Ask for it by name: _"Turn my note On slowness into a draft post."_ The brain keeps your text, adds the title, excerpt and slug a post needs, and leaves it as a **draft**.
 
-Open it in Studio, check the audience and fill in the author and excerpt. Leave it as a draft while editing. Queueing can publish it on the next run, possibly immediately. For a specific time, use **Schedule or queue → Schedule** instead.
+Open it in Studio, check the audience and fill in the author and excerpt. Leave it as a draft while editing. Queueing can publish it on the next run, possibly immediately. For a specific time, use **More → Schedule…** instead.
 
 Exact steps: [Content management](/docs/content-management), [Studio](/docs/studio#publish).
 
@@ -78,7 +78,7 @@ Exact steps: [Content management](/docs/content-management), [Studio](/docs/stud
 
 **Publishing a post and publishing a website are separate.** For a public post that's ready now, an admin can choose **Publish now → This Brain** and confirm. If you scheduled it or imported an already published essay, check its status first.
 
-On a saved, published post, choose **Open Site** or go to **Publishing → Site**. Review the preview when available. If the live site needs updating, an admin chooses **Publish site** and confirms. Wait for the build to finish, then open the live URL signed out. Check the text, date and original link.
+On a saved, published post, choose **Open Site** or go to the **Website** page. Review the preview when available. If the live site needs updating, an admin chooses **Bring the site up to date** and confirms. Wait for the build to finish, then open the live URL signed out. Check the text, date and original link.
 
 Exact steps: [My post isn't live](/docs/troubleshooting#post-not-live), [Publishing and schedules](/docs/studio#publish).
 

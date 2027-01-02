@@ -520,66 +520,150 @@ full value, `accountSettings.read()` returns the caller's own settings with each
 secret sealed: `reveal()` gives the value, and serialized, printed or
 interpolated it is `[secret]`.
 
-A service can independently declare `defineDashboardWidget()` and
-`defineStudioWorkspace()`. Both return schema-validated semantic data: authors do
-not provide React components, HTML, CSS, scripts, renderer names, or browser bundles.
-Use `DashboardOperatorView` blocks for Dashboard data and `StudioWorkspaceView`
-blocks for authenticated Studio operations. Studio-only capabilities include:
+A service can independently declare `defineDashboardWidget()` and pages in
+Studio. Both return schema-validated data: authors do not provide React
+components, HTML, CSS, scripts, renderer names, or browser bundles. Use
+`DashboardOperatorView` blocks for Dashboard data.
 
-- optional `keywords` on a workspace, such as `["Guest AI budget", "Spending limits"]`, to help people find it with ⌘K. Supply up to 12 static, nonempty terms of at most 80 characters each. Like the page label, these can appear to anyone meeting the workspace's permission floor before the page checks access. Never include account data or secrets;
-- a Zod query schema read through `query.get(schema)`, with the host owning URL
-  parsing and controls: choices, and one optional free-text `search` written
-  to the query when the person submits it; the schema must accept `{}` and provide its initial
-  defaults so the workspace has a canonical base URL state;
-- `reading` in the loader's context, which says why the data is read: `"page"`
-  when a person opened the workspace, `"navigation"` when the host counts its
-  badge or lists its attention without anyone having opened it; a workspace
-  that remembers a visit records one only for the page;
-- immutable caller-filtered action and entity catalogs;
-- `publishesEntityTypes: true`, which makes the workspace the target of the
-  Studio editor's publication actions for the entity types it covers; it
-  requires entities or an entity catalog and the `queue`, `remove`, `retry`,
-  `reorder`, and `publish` actions;
-- bounded host-rendered plain text for authenticated source detail;
-- semantic view heads and status plus bounded `card` groups and primary/aside
-  `columns`; cards contain panels, columns contain panels or cards, and nested
-  containers are rejected;
-- a `detail` block, one collection beside what is open in it: `master` is a
-  list, table, matrix or `columns` of sections, whose `aside` makes way while
-  something is open. `queryKey` names the query field that holds the open id,
-  `open.forId` repeats it, and `open.record` names the entry shown, so Studio
-  offers Share and Ask beside it;
-- `opens: { entityType, queryKey }`, which makes the workspace the page for one
-  entity type: Studio opens an entry of that type there, with its id in
-  `queryKey`, for everyone who may open the workspace. The page changes the
-  entry through its actions, which the agent should have too, and links to the
-  editor for the rest. The page is read again when an entry changes;
-- `ask: workspaceAskOf(read, (query) => input)`, which lets people ask the brain
-  about the whole page: `read` is one of the plugin's own reads that the page's
-  readers may run, and the function turns the page's filters into its input.
-  The brain runs that read as the person asking, each time they ask, and
-  changes things through the plugin's actions; Studio never sends it what the
-  page shows;
-- a form `presentation`: `inline`, `disclosure` behind its button, or
-  `in-place`, which shows the text in its `textarea` fields and turns
-  it into the form where it stands. An input whose name ends in `revision` is
-  the version the person read: a form being written in keeps it while the page
-  is read again, so the action can refuse to write over someone else's change;
-- typed `defineWorkspaceAction()` inputs/outputs and permission floors; an
+Most types need no page. Studio lists the entries of every type and opens each
+of them, and the type's `config` says how that reads:
+
+<!-- public-authoring-example: external-entity-list source=packages/brain-cli/test/fixtures/public-authoring/operator-surface/src/index.ts -->
+
+```ts
+export const exhibition = defineEntity({
+  type: "exhibition",
+  purpose: "A visiting exhibition on the reading programme",
+  metadata: z.object({
+    title: z.string(),
+    status: z.enum(["planned", "open"]),
+    opening: z.iso.date().optional(),
+    venue: z.string().optional(),
+  }),
+  config: {
+    dates: [{ field: "opening", label: "Opening" }],
+    facts: [
+      { says: "It opens on {opening}.", statuses: ["planned"] },
+      { says: "It is at {venue}." },
+    ],
+    list: {
+      says: "Exhibitions that are {status}, {order}",
+      words: { status: { all: "planned or open" } },
+      row: ["venue", "opening"],
+      order: "opening",
+    },
+  },
+});
+```
+
+A page is for something that is not one type of entry. Say what there is;
+Studio decides how it looks:
+
+- `defineList()` for a list, such as mail or saved pages. `draw` is `"rows"`,
+  `"lanes"`, `"days"` or `"pictures"`;
+- `defineFigures()` for figures: a sentence, one chart and what stands behind
+  it;
+- `defineSettings()` for settings as sentences. `place: "brain"` puts them with
+  the settings of the brain, and `place: "you"` on each person's own page.
+
+<!-- public-authoring-example: external-studio-list source=packages/brain-cli/test/fixtures/public-authoring/operator-surface/src/page-type-canary.ts -->
+
+```ts
+const loans = defineList({
+  id: "loans",
+  name: "Loans",
+  permission: "trusted",
+  says: "Books that {state}",
+  words: loanWords,
+  draw: "rows",
+  data: z.object({
+    state: z.enum(["here", "lent"]),
+    books: z.array(book),
+    open: book.optional(),
+  }),
+  actions: [lend],
+  page: ({ data }): StudioListPage<Lend> => {
+    const state: StudioListWord = { value: data.state, choices: states };
+    const group: StudioRows<Lend> = { id: "books", rows: data.books.map(row) };
+    return {
+      words: { state },
+      groups: [group],
+      empty: "No books here.",
+      ...(data.open && { open: thing(data.open) }),
+    };
+  },
+});
+```
+
+Bind it in the `studioWorkspaces` slot with `bind(context, { actions, load })`.
+`load` reads the data at the caller's visibility; `page` only words it.
+
+What a page is made of:
+
+- `says` is the title as a sentence, and `words` the Zod schema of what the page
+  can be asked. Every word in the title is a field of `words`, and `page`
+  answers what each stands on and can be. Words the title does not name are
+  under **Narrow it**. A word with `typed` takes any text. The words are in the
+  page's address, so the schema must accept `{}`; read them in `load` with
+  `query.get(schema)`;
+- `facts` are sentences that are true now: at most 12. A word in one can carry
+  `change`, an action, or `steps`, several; `when`, a day or an instant that
+  Studio words in the reader's own time; or `opens`, where it leads. Leave a
+  sentence out when it says nothing;
+- `button` is the one thing to do here next. Everything else goes in `more`, and
+  other places to go in `links`;
+- `groups` hold the rows: a lane, a day, or a part of the list. A page keeps the
+  first 300 of a group and its full `count`; give `pages` for a list that can
+  grow. `empty` is what the list says with nothing in it;
+- a row leads somewhere with `opens`: an entry, another page, or
+  `{ query: { selected: id } }`, which sets this page's own words. The page then
+  answers `open`, the thing that is open, with its own facts, button and
+  `parts`: text, a talk, a web address, a picture, facts, a chart or rows. It
+  takes the place of the list. Name its `record` when it is an entry, so Studio
+  offers to share it;
+- `waiting` says what needs the person now. The start page lists it;
+- `keywords`, such as `["Guest AI budget", "Spending limits"]`, help people find
+  the page from the box. Supply up to 12 static, nonempty terms of at most 80
+  characters each. Like the page's name, these can appear to anyone meeting its
+  permission floor before the page checks access. Never include account data or
+  secrets;
+- `reading` in the loader's context says why the data is read: `"page"` when a
+  person opened the page, `"navigation"` when Studio asks what waits without
+  anyone having opened it, `"agent"` when the brain reads it for someone in a
+  conversation. A page that remembers a visit records one only for `"page"`;
+- `opens: { entityType, queryKey }` makes this the page for one entity type:
+  Studio opens an entry of that type here, with its id in `queryKey`, for
+  everyone who may open the page. The page changes the entry through its
+  actions, which the agent should have too, and links to the editor for the
+  rest. The page is read again when an entry changes;
+- `ask: workspaceAskOf(read, (query) => input)` lets people ask the brain about
+  the whole page: `read` is one of the plugin's own reads that the page's
+  readers may run, and the function turns the page's words into its input. The
+  brain runs that read as the person asking, each time they ask, and changes
+  things through the plugin's actions; Studio never sends it what the page
+  shows.
+
+What its actions can do:
+
+- typed `defineWorkspaceAction()` inputs, outputs and permission floors; an
   action's `execute` writes the service's own entity types through its
   `entities`, as the operator who invoked it and held to the action policy,
   while loaders read at the caller's visibility;
+- a form, with a label and a control for each input the person fills in. An
+  input whose name ends in `revision` is the version the person read: a form
+  being written in keeps it while the page is read again, so the action can
+  refuse to write over someone else's change;
 - a launch action, `launch: { origins }`, whose `execute` answers `{ url }`:
   Studio sends the operator's browser there once the runtime has checked it is
   an absolute https URL on a declared origin; with `accountSettings.claim()`
   it starts a consent flow whose `protocol` callback route redeems the claim
-  and, declared with `returnTo: workspace`, answers the workspace's query input
-  so the runtime sends the browser back there;
+  and, declared with `returnTo: page`, answers the page's words so the runtime
+  sends the browser back there;
 - static confirmation text or prepared confirmation bound to caller, action,
   input, revision, expiry, and one use; and
-- closed external, entity, Account, Admin, Inbox, Publishing, Site, and Traffic launch
-  intents resolved by the host, including Inbox detail, Chat discussion, and
-  note-capture handoffs without author-supplied URLs.
+- immutable caller-filtered action and entity catalogs, and closed launch
+  intents resolved by the host, including Chat discussion and note capture,
+  without author-supplied URLs.
 
 A service can also declare what the brain's agent reads about its work with
 `defineRead()`, bound in the `operations` slot. By default the agent is offered each read
@@ -614,7 +698,7 @@ For a new family, publish `defineAgentCapability({ name, kind, description, inpu
 
 See the [shared definition and first provider](https://github.com/rizom-ai/brains/blob/main/packages/brain-cli/test/fixtures/public-authoring/reminders/src/due-work.ts) and [second provider and contract test](https://github.com/rizom-ai/brains/blob/main/packages/brain-cli/test/fixtures/public-authoring/reminders/test/due-work.exercise.ts). `startTestBrain()` exposes `agentCapabilities(level)` for visible contributions and their source operations, `agentTools(level)` for tool names and `agentTool(level, name, input)` to invoke one.
 
-Widgets and workspaces do not reference or discover each other. A missing
+Widgets and pages do not reference or discover each other. A missing
 optional host is a true no-op, and execution-only workers do not bind operator
 callbacks. See the checked [operator fixture](https://github.com/rizom-ai/brains/blob/main/packages/brain-cli/test/fixtures/public-authoring/operator-surface/src/index.ts)
 for a complete cast-free package and its [capability inventory](https://github.com/rizom-ai/brains/blob/main/packages/brain-cli/test/fixtures/public-authoring/operator-surface/CAPABILITY_INVENTORY.md)
@@ -706,7 +790,7 @@ Before publishing an external package:
 | An interface manually constructs permission facts     | Return the authenticated transport identity and use the runtime-supplied `caller`                   |
 | A listener never shuts down                           | Subscribe cleanup to the supplied `AbortSignal`                                                     |
 | Durable work runs inside an HTTP handler              | Import a `defineJob()` contract and enqueue it                                                      |
-| A widget or workspace returns JSX, HTML, or a URL     | Return a closed semantic view and typed host launch intent                                          |
+| A widget or page returns JSX, HTML, or a URL          | Return the widget's blocks or the page's sentences and rows                                         |
 | Studio filters are parsed manually                    | Declare a query schema and read it with `query.get(schema)`                                         |
 | A site needs backend behavior                         | Compose a separate focused plugin package; do not put `plugin` in `defineSite()`                    |
 | Types leak `@brains/*` in generated declarations      | Replace private types with public family contracts before publishing                                |

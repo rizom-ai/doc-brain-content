@@ -28,14 +28,13 @@ The calendar test app (`packages/brain-cli/test-apps/calendar`) is a working exa
 
 ## One page
 
-In Studio, **Work → Calendar** opens on a month, each event and deadline on its day. The buttons above it go to the month before and after.
+In Studio, **Calendar** opens on everything with a date in the next two weeks, day by day.
 
-- **Month** and **List** are two ways to see the same days. A month shows three things on a day and says how many more there are; choose **+2 more** to see the whole day. The list has each event's details.
-- **Everything**, **Events** and **Deadlines** choose what you see. Your choice stays when you go to another month.
-- **Setup**, for Admins, has the calendars the brain follows, the Google Calendar connection and the addresses that show its events elsewhere.
-- On a phone a day shows a dot for each event and a square for each deadline. Tap a day to see them under the calendar, and tap one to open it.
-- A project has its own Calendar, with the events and deadlines that belong to it.
-- **Ask** beside the page is about what it shows: "Which deadline comes first?", "What is overdue?".
+- Choose the period in the title for a week or a month. A month is drawn as one, and choosing a day shows that day.
+- Under **Narrow it**, choose events and deadlines, only events or only deadlines, and one project. Your choice stays when you go to another month.
+- The page **Calendars**, for Admins, has the calendars the brain follows, the Google Calendar connection and the addresses that show its events elsewhere.
+- A project's page leads to the calendar with only its own events and deadlines.
+- Ask in the box about what the page shows: "Which deadline comes first?", "What is overdue?".
 
 ## Deadlines
 
@@ -43,7 +42,7 @@ The brain finds these by itself. There is nothing to add:
 
 | Entry       | What the calendar shows                                                           |
 | ----------- | --------------------------------------------------------------------------------- |
-| Card        | when it is **Due**, until it is done or dropped                                   |
+| Task        | when it is **Due**, until it is done or dropped                                   |
 | Opportunity | its **Deadline** while it is open, and the day of the **Decision** once submitted |
 | Milestone   | its target, until it is reached                                                   |
 | Assignment  | when it is **Due**, until it is completed or cancelled                            |
@@ -59,10 +58,10 @@ A plugin can put dates of its own type of entry on the calendar. See [`dates`](h
 
 An event is an [`event`](/docs/entity-types-reference#event) record: a title, a start, and optionally an end, a time zone, a place, a link and a rule for repeating. The body holds its notes. An event is **Restricted** (the owner's) unless you say otherwise: **Shared** makes it the team's, and **Public** lets anyone see it. The brain never makes an event public by itself, however it is made: on the Calendar page, in the editor, in chat, from the drive or from an imported file that doesn't say who reads it. Someone who can't make an entry Restricted makes it Shared instead. A public event's file says `visibility: public`.
 
-- Choosing an event the brain keeps opens it beside the month, with when and where it is and its notes; one from a followed calendar opens its own page. Admins add an event with **Add event**.
-- An Admin changes an open event with **Edit event**, calls it off with **Cancel event** and puts it back with **Put back on**. A cancelled event stays in the calendar, marked as such. **Open in editor** opens the whole record, with who can read it. Everyone who has the event open sees a change as it is made. See [One page for you, others and the brain](/docs/studio#one-page).
+- Choosing an event opens it, with when and where it is and its notes. One from a followed calendar can be read there, not changed. Admins add an event with **Add event**.
+- An Admin changes an open event with **Edit event**, calls it off with **Cancel event** and puts it back with **Put back on**. A cancelled event stays in the calendar, marked as such. The words **in the editor** open the whole record, with who can read it. Everyone who has the event open sees a change as it is made. See [One page for you, others and the brain](/docs/studio#one-page).
 - An event planned in another time zone shows its own times, and those on this calendar.
-- In chat, or with **Ask** beside the month or an open event, ask the brain to plan, move, change, call off or list events. It uses `calendar_act` (`add`, `reschedule`, `reword` for the title and notes, `details` for the rest) and `calendar_list`, which reads between two moments or a whole `month`, and works out time zone offsets itself.
+- In chat, or in the box with the calendar or an event open, ask the brain to plan, move, change, call off or list events. It uses `calendar_act` (`add`, `reschedule`, `reword` for the title and notes, `details` for the rest) and `calendar_list`, which reads between two moments or a whole `month`, and works out time zone offsets itself.
 - To cancel one occurrence rather than the whole series, read the event by id with `calendar_list`. Send `details` with the complete `excludedDates` list including the new day, and `open.revision` as `addExclusionsRevision`. To put a skipped occurrence back, remove that date and pass `open.revision` as `removeExclusionsRevision` instead. Make additions and removals separately. If the event has changed, read it again and rebuild the list from the current skipped days.
 - A repeating event keeps its clock time when the clocks change.
 - A rule for repeating that gives no dates is refused when the event is saved, with what is wrong with it. An event that already has such a rule is shown on its first day only, and the page names it until you correct the rule or call the event off.
@@ -70,7 +69,7 @@ An event is an [`event`](/docs/entity-types-reference#event) record: a title, a 
 
 ## Show the brain's events in another calendar
 
-Under **Show these events elsewhere**, the Calendar page's **Setup** gives three addresses in iCalendar format:
+Under **Show these events elsewhere**, the **Calendars** page gives three addresses in iCalendar format:
 
 - **Every event**: the owner's events, the team's and the public ones.
 - **The team's events**: what is shared or public.
@@ -91,15 +90,15 @@ rizom.ai lists them on its activities page. Other sites do not list events yet.
 
 ## Follow another calendar
 
-**Follow a calendar**, under **Setup**, takes any calendar's iCalendar address, starting with `https://` or `webcal://`. In Google Calendar it is under **Settings → the calendar → Secret address in iCal format**. The brain reads the address on its schedule and when you choose **Read again now**. A followed calendar's events are shown, not stored as records. If an address cannot be read, the brain keeps showing what it last held and says so. An event in it that cannot be read, or whose rule for repeating gives no dates, is left out, and the Calendar page names it.
+**Follow a calendar**, on the **Calendars** page, takes any calendar's iCalendar address, starting with `https://` or `webcal://`. In Google Calendar it is under **Settings → the calendar → Secret address in iCal format**. The brain reads the address on its schedule and when you choose **Read them again now**. A followed calendar's events are shown, not stored as records. If an address cannot be read, the brain keeps showing what it last held and says so. An event in it that cannot be read, or whose rule for repeating gives no dates, is left out, and the Calendar page names it.
 
 ## Connect Google Calendar
 
 The Google connection copies the brain's events to the Anchor's Google Calendar and shows the Anchor's Google events in the brain.
 
-1. In the Google Cloud console, enable the Google Calendar API and create an OAuth client of the type **Web application**. Add the redirect URI that Studio shows under **Settings → Connections → Google Calendar**. While the app is in testing, add the Anchor's Google account as a test user.
-2. An Admin saves the client ID and secret under **Settings → Connections → Google Calendar**. This needs `BRAIN_ENCRYPTION_KEY`.
-3. The Anchor chooses **Connect Google Calendar** under **Setup** on the Calendar page and consents. The brain asks for access to events only.
+1. In the Google Cloud console, enable the Google Calendar API and create an OAuth client of the type **Web application**. Add the redirect URI that Studio shows under **Connections → Google Calendar**. While the app is in testing, add the Anchor's Google account as a test user.
+2. An Admin saves the client ID and secret under **Connections → Google Calendar**. This needs `BRAIN_ENCRYPTION_KEY`.
+3. The Anchor chooses **Connect Google Calendar** on the **Calendars** page and consents. The brain asks for access to events only.
 
 What happens after that:
 

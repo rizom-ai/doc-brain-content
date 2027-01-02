@@ -55,7 +55,7 @@ Exact steps: [Publishing integrations](/docs/publishing-integrations#quizzes).
 
 ## Start a form
 
-In Studio, open **Library → Forms** and choose **New form**. Pick **Quiz — scored questions with results**: two questions, two types and a thanks page that shows the result, ready for you to rewrite. **Empty form** starts from nothing.
+In Studio, open **Forms** from the box and choose **New form**. Pick **Quiz — scored questions with results**: two questions, two types and a thanks page that shows the result, ready for you to rewrite. **Empty form** starts from nothing.
 
 Studio edits a form in parts, in the order a visitor meets them. Each part appears once the form has it:
 
@@ -124,7 +124,7 @@ Exact steps: [Studio](/docs/studio#library).
 
 ## Where answers go
 
-Every test taken is a quiz result in **Library**, listed under its form, with the questions and answers as the visitor saw them and the results as shown. Changing the form later does not change results already kept. A result whose visitor left an email is also a to-do in **Inbox → Quiz results**, until you mark it **Done**.
+Every test taken is a quiz result in Studio, listed under its form, with the questions and answers as the visitor saw them and the results as shown. Changing the form later does not change results already kept. A result whose visitor left an email is also in the **Inbox**, under Quiz results, until you mark it **Done**.
 
 Saved quiz results are **Restricted**: all Brain admins can read them, not just the form author. They are not listed on the public site or searched by the Brain's chat. The participant still sees their own result and may receive a report if configured.
 
@@ -136,6 +136,6 @@ Review the introduction, scoring and result using **Try it**. Ask an admin to ch
 
 ## A week later
 
-Your test is on your site at an address you chose, scored by your own method. Each visitor got their result and, if you wrote a report method, a report in their inbox. Their answers are in your Library, one result each, with the ones who left an email waiting in your Inbox. When your method changes, you change the points or a table, try it, and save. The next visitor is scored by the new version.
+Your test is on your site at an address you chose, scored by your own method. Each visitor got their result and, if you wrote a report method, a report in their inbox. Their answers are in Studio, one result each, with the ones who left an email waiting in your Inbox. When your method changes, you change the points or a table, try it, and save. The next visitor is scored by the new version.
 
 Exact steps: [Publishing integrations](/docs/publishing-integrations#forms).

@@ -22,7 +22,7 @@ Use this when someone changes roles, goes on leave or joins a team. Agree what c
 
 ## Write one note together
 
-In **Studio → Home**, write the decision in your own words. Here's a fictional example:
+In Studio, open **Notes**, choose **New note** and write the decision in your own words. Here's a fictional example:
 
 > Saturday support for the shop
 >
@@ -34,7 +34,7 @@ In **Studio → Home**, write the decision in your own words. Here's a fictional
 >
 > Owner: the duty manager. Check both suppliers' written hours before renewal.
 
-Add the date and a link to the source your colleague is allowed to read. Keep a claim from a supplier separate from the decision your team made. [Choose an audience](/docs/visibility) and check the Save button. For this example, choose **Shared → Save shared note**.
+Add the date and a link to the source your colleague is allowed to read. Keep a claim from a supplier separate from the decision your team made. [Choose an audience](/docs/visibility) and check it before you create the note. For this example, choose **Shared**.
 
 ## Test the handover
 

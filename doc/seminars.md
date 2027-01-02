@@ -61,7 +61,7 @@ Nobody writes or edits a seminar by hand: only its job creates one, so what a pe
 
 ## Reading, redoing and publishing
 
-A new seminar is a **draft**. Read it in Studio's Library or on the preview site.
+A new seminar is a **draft**. Read it in Studio or on the preview site.
 
 A draft can be redone from a step of its own, with `seminar_hold` and the seminar's id:
 

@@ -273,7 +273,7 @@ This is the heart of cross-brain discovery: **discovery never implies access.**
     while its entry is. Allow sharing on the entry frees them of the brains
     they had from the entry alone: one that itself holds words of a brain
     stays marked with it. A language version follows its entry as well.
-  - Putting an answer into an entry from Studio's Ask panel marks the entry
+  - Putting an answer into an entry from a conversation in Studio marks the entry
     when it is saved: with the connected brain that answered, or with the
     brains this brain's own answer was made from. Deleting the answer from
     the draft does not undo that, since words of it can remain: discard the

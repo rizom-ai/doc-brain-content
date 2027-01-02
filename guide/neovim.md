@@ -39,7 +39,7 @@ Write in plain files with your own keys. Sync through Drive with a Trusted or Ad
 
 ## Install
 
-You need Neovim 0.10 or later, a Trusted or Admin account with **Account → Apps & devices → Drive** available, and the `brain` command, which does the syncing. With [Bun](https://bun.sh) installed:
+You need Neovim 0.10 or later, a Trusted or Admin account with **You → As a drive on your computer** available, and the `brain` command, which does the syncing. With [Bun](https://bun.sh) installed:
 
 ```sh
 bun add -g @rizom/brain
@@ -65,13 +65,13 @@ The folder is where your brain's files will live. Use a new, empty one. Eligible
 
 Open any file in the folder, for example `:e ~/brains/mine/start.md`, and run `:Brain connect`.
 
-Your brain opens in the browser on **Account → Apps & devices → Drive**. Its Connect card shows a code and a port, and Neovim shows the same two. Connect only if both match. `brain vault` then gets an app password of its own and keeps it, readable by you only.
+Your brain opens in the browser on **You → As a drive on your computer**. Its Connect card shows a code and a port, and Neovim shows the same two. Connect only if both match. `brain vault` then gets an app password of its own and keeps it, readable by you only.
 
-You connect once per folder. You can see the app password, and revoke it, in **Account → Apps & devices → Drive**.
+You connect once per folder. You can see the app password, and revoke it, in **You → As a drive on your computer**.
 
 ## The first sync
 
-Right after connecting, Neovim asks whether to make the first sync, with how many files it will download, send up and replace. Review the plan. Choose **Yes** only if every change is expected. Nothing moves before that. Save one harmless test note, then check its text and audience in **Studio → Library → Notes** before adding more.
+Right after connecting, Neovim asks whether to make the first sync, with how many files it will download, send up and replace. Review the plan. Choose **Yes** only if every change is expected. Nothing moves before that. Save one harmless test note, then check its text and audience in **Notes** in Studio before adding more.
 
 Your folder now mirrors your brain: notes at the top as `name.md`, every other entry in a folder named after its type, such as `post/brewing.md`, images in `image/`. Files your brain has no place for, and hidden ones such as `.git`, stay in the folder only.
 

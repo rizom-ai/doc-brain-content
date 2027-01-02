@@ -22,12 +22,12 @@ If none fits, keep the material out of the Brain. **Restricted does not mean “
 
 ## <a name="check-a-note"></a>Check note permissions in Studio
 
-1. In **Studio → Home**, write a harmless example: “We chose Saturday support because the shop is busiest then.”
-2. Choose **Shared**. Check that the button says **Save shared note** before selecting it. For an admin-only example, choose **Restricted** instead.
-3. Open the saved note in **Library → Notes**. Read the audience above the text. To change it, use **Details → Visibility**, save and reopen it.
+1. In Studio, open **Notes**, choose **New note** and write a harmless example: “We chose Saturday support because the shop is busiest then.”
+2. Under **Visibility**, choose **Shared** and create the note. For an admin-only example, choose **Restricted** instead.
+3. Open the saved note. The sentence above the text says who can read it: “Trusted members can read it.” To change that, choose the sentence, save and reopen the note.
 4. For the Shared example, ask a trusted colleague to open the same note. Don't make a real confidential note Public to test access.
 
-A team Brain normally keeps decisions and tasks it picks up from conversations **Shared**. In Studio, a fresh Home tab and new Library notes also start **Shared** on Team brains. Home remembers an explicit audience choice in that tab. This does not change existing notes, uploads or file sync.
+A team Brain normally keeps decisions and tasks it picks up from conversations **Shared**. In Studio, new notes also start **Shared** on Team brains. What you keep from the box is different: only you can read it until you share it ([notes only you can read](/docs/studio#own-notes)). This does not change existing notes, uploads or file sync.
 
 ## <a name="files"></a>Pictures, PDFs and translations follow their entry
 
@@ -49,7 +49,7 @@ Studio shows the audience a file has by itself. It can say Public while the entr
 
 Earlier versions did not record where every picture came from. After an update, the brain cannot tell which entry these belong to: pictures uploaded into an entry, stock photos, and fetched pictures whose entry was renamed, deleted or given another picture before the update. They keep the audience they have, and saving the entry again does not change that.
 
-To find them, open **Library → Images** in Studio as an Admin and set the **Visibility** filter to Public. A fetched picture is often called "Cover image for" or "Inline image 1 for" and the entry's name. To hide a picture, open its details and make it Restricted.
+To find them, open **Images** in Studio as an Admin. A fetched picture is often called "Cover image for" or "Inline image 1 for" and the entry's name. To hide a picture, ask the brain in the box to make it Restricted.
 
 ## <a name="before-sync"></a>Before syncing a folder
 
@@ -81,8 +81,8 @@ groups:
 # Minutes
 ```
 
-- The members of **Board** read the record, and so do administrators. A member with a Public account, such as an advisor, reads it too, and reads nothing else that is not public: under **Library → Shared with me** in Studio, or by asking the brain over MCP or in a direct message. With `visibility: shared`, everyone with trusted access reads it too.
-- The name is the group's name in **People → Groups**; capitals don't matter. If there is no such group yet, only the people of its level read the record until an Admin creates it.
+- The members of **Board** read the record, and so do administrators. A member with a Public account, such as an advisor, reads it too, and reads nothing else that is not public: under **Shared with me** in Studio, or by asking the brain over MCP or in a direct message. With `visibility: shared`, everyone with trusted access reads it too.
+- The name is the group's name on the **Groups** page; capitals don't matter. If there is no such group yet, only the people of its level read the record until an Admin creates it.
 - To place many records at once, add `groups` to their files and sync, or save them on the drive as an Admin. Take a name out to end that group's access. To take out the last one, write `groups: []`: a file without the line keeps the stored groups.
 - A `public` record is not kept for a group. A synced file that says both is not imported; a Markdown file is set aside as `.invalid`.
 - Only an Admin can change `groups` through Studio, the drive or the brain's tools. Whoever can write to the content repository can change it there, as they can `visibility`.
